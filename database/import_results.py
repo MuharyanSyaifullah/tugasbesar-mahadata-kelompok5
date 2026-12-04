@@ -27,9 +27,22 @@ try:
         with conn.cursor() as cur:
             # Jalankan pada database BARU / kompatibel saja.
             cur.execute((ROOT / 'database' / 'schema.sql').read_text(encoding='utf-8'))
+            # Multiuser kalau sudah ada; kalau belum gunakan 10 film User 1.
+            multi = ROOT / 'results' / 'rekomendasi_multiuser.csv'
+            single = ROOT / 'results' / 'rekomendasi_user1.csv'
+            rec_file = multi if multi.is_file() else single
+            rows = list(read_csv(rec_file))
+
+            movies_csv = ROOT / 'data' / 'ml-25m' / 'movies.csv'
+            movie_source = movies_csv if movies_csv.is_file() else rec_file
             batch = []
-            for row in read_csv(ROOT / 'data' / 'ml-25m' / 'movies.csv'):
-                batch.append((int(row['movieId']), row['title'], row['genres']))
+            seen_movies = set()
+            for row in (read_csv(movies_csv) if movies_csv.is_file() else rows):
+                mid = int(row['movieId'])
+                if mid in seen_movies:
+                    continue
+                seen_movies.add(mid)
+                batch.append((mid, row['title'], row.get('genres', '')))
                 if len(batch) >= 1000:
                     execute_values(cur, '''INSERT INTO movies(movie_id,title,genres) VALUES %s
                         ON CONFLICT(movie_id) DO UPDATE SET title=EXCLUDED.title,
@@ -39,13 +52,8 @@ try:
                 execute_values(cur, '''INSERT INTO movies(movie_id,title,genres) VALUES %s
                     ON CONFLICT(movie_id) DO UPDATE SET title=EXCLUDED.title,
                     genres=EXCLUDED.genres''', batch)
-            print('Metadata film berhasil diimpor.')
+            print(f'Metadata {len(seen_movies)} film dari {movie_source.name} berhasil diimpor.')
 
-            # Multiuser kalau sudah ada; kalau belum gunakan 10 film User 1.
-            multi = ROOT / 'results' / 'rekomendasi_multiuser.csv'
-            single = ROOT / 'results' / 'rekomendasi_user1.csv'
-            rec_file = multi if multi.is_file() else single
-            rows = list(read_csv(rec_file))
             user_ids = sorted({int(r['userId']) for r in rows})
             if user_ids:
                 execute_values(cur, 'INSERT INTO users(user_id) VALUES %s ON CONFLICT DO NOTHING',

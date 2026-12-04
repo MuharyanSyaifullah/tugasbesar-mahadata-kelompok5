@@ -19,7 +19,7 @@ Pengembangan sistem rekomendasi film personal berbasis big data menggunakan Apac
 | Komponen | Teknologi | Status |
 |----------|-----------|--------|
 | Pemrosesan dan model | Python 3.11, Apache Spark (PySpark), Spark MLlib ALS | Berjalan |
-| Penyimpanan | PostgreSQL | Skema selesai, data lengkap menyusul |
+| Penyimpanan | PostgreSQL | Berjalan (skema & impor hasil ALS selesai) |
 | Dashboard | PHP, HTML, CSS, JavaScript | Rencana |
 
 ## Dataset
@@ -33,7 +33,9 @@ Dataset **tidak disertakan** di repository karena ukurannya besar. Unduh dari ta
 ```
 .
 ├── src/        # skrip Python (cek dataset, training ALS)
-├── db/         # skema dan skrip import PostgreSQL
+├── database/   # skema FlickSense, impor hasil ALS, dan verifikasi DB
+├── db/         # skema alternatif movierec dan impor COPY
+├── web/        # backend PHP dan frontend dashboard
 ├── results/    # keluaran evaluasi dan rekomendasi (CSV)
 └── data/       # dataset lokal (tidak di-push)
 ```
@@ -75,13 +77,23 @@ python src/train_als_lanjutan.py
 
 ## Database (PostgreSQL)
 
-Folder `db/` berisi skema dan skrip import.
+Folder `database/` berisi skema utama FlickSense (`users`, `movies`, `recommendations`, `model_metrics`) yang terhubung dengan backend `web/api/`:
 
-1. Buat database: `createdb -U postgres movierec`
-2. Buat tabel: `psql -U postgres -d movierec -f db/schema.sql`
-3. Isi data mengikuti petunjuk di `db/README.md`
+1. Salin `.env.example` menjadi `.env`, lalu isi `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, dan `DB_PASSWORD`.
+2. Buat database `flicksense` di PostgreSQL.
+3. Jalankan impor skema, metadata film, hasil rekomendasi, dan metrik evaluasi:
+   ```bash
+   python database/import_results.py
+   ```
+   *(Jika `data/ml-25m/movies.csv` tidak tersedia di lokal, skrip otomatis mengambil metadata film dari berkas hasil rekomendasi di `results/`.)*
+4. Verifikasi koneksi dan jumlah baris tabel:
+   ```bash
+   python database/check_db.py
+   ```
 
-Data yang dimasukkan ke database hanyalah daftar film dan hasil rekomendasi. Berkas dataset mentah tidak dimasukkan ke repository.
+Folder `db/` juga tersedia sebagai skema alternatif (`movierec`) jika ingin melakukan impor massal via `COPY`.
+
+Data yang dimasukkan ke database hanyalah daftar film, hasil rekomendasi, dan metrik evaluasi. Berkas dataset mentah tidak dimasukkan ke repository.
 
 ## Hasil Eksperimen
 
@@ -98,5 +110,5 @@ Berkas hasil lengkap ada di folder `results/`.
 ## Catatan
 
 - Penyimpanan model Spark di Windows masih terkendala konfigurasi Hadoop.
-- Integrasi hasil ALS ke PostgreSQL dan dashboard belum selesai.
+- Integrasi hasil ALS ke PostgreSQL sudah berjalan melalui `database/import_results.py` (dashboard PHP dalam pengembangan).
 - Metrik lain (misalnya Precision@10) belum dihitung.

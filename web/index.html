@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Dashboard dan rekomendasi film dari hasil eksperimen Apache Spark MLlib ALS - Kelompok 5 ITERA." />
+  <title>FlickSense | Sistem Rekomendasi Film — Mahadata Kelompok 5</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <div class="page-grid">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="FlickSense - Beranda">
+        <span class="brand-symbol" aria-hidden="true">◈</span>
+        <span><strong>Flick<span>Sense</span></strong><small>Movie Intelligence</small></span>
+      </a>
+      <p class="nav-label">MENU UTAMA</p>
+      <nav class="navigation">
+        <a class="nav-link active" href="#beranda" data-nav="beranda"><span aria-hidden="true">⌂</span>Beranda</a>
+        <a class="nav-link" href="#rekomendasi" data-nav="rekomendasi"><span aria-hidden="true">✦</span>Rekomendasi</a>
+        <a class="nav-link" href="#analitik" data-nav="analitik"><span aria-hidden="true">▥</span>Analitik model</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="dot"></span> Demo hasil PySpark ALS<br />
+        <small>Mahadata IF25-40402 • Kelompok 5</small>
+      </div>
+    </aside>
+    <div class="content-shell">
+      <header class="topbar">
+        <button id="menu-toggle" class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+        <div class="crumbs">Proyek Mahadata <span>/</span> <strong>Film Recommendation</strong></div>
+        <div class="topbar-right"><span class="status-dot"></span> <span id="source-status">Memeriksa data...</span> <span class="user-icon" aria-label="User demo">U1</span></div>
+      </header>
+      <main>
+        <section id="beranda" class="hero">
+          <div class="hero-content">
+            <div class="eyebrow"><span class="sparkle">✧</span> APACHE SPARK MLLIB · ALTERNATING LEAST SQUARES</div>
+            <h1>Film yang tepat.<br /><span>Dipilih oleh data.</span></h1>
+            <p>Sistem rekomendasi film berbasis pola penilaian pengguna MovieLens. Hasil eksperimen nyata, ditampilkan dalam dashboard yang mudah dipahami.</p>
+            <div class="hero-buttons">
+              <a href="#rekomendasi" class="btn primary">Lihat rekomendasi <span>↗</span></a>
+              <a href="#analitik" class="btn outline">Evaluasi model <span>↗</span></a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="film-main"><span class="large-star">✦</span><span class="visual-title">CINEMA<br/>MEETS DATA</span><span class="visual-sub">MORE THAN A RECOMMENDATION</span></div>
+            <div class="floating-card card-a">★ <strong>ALS</strong><small>Model</small></div>
+            <div class="floating-card card-b">✧ <strong>25M</strong><small>Ratings</small></div>
+          </div>
+        </section>
+        <section class="section metric-section" aria-labelledby="ringkasan-title">
+          <div class="section-heading"><div><span class="overline">RINGKASAN PROYEK</span><h2 id="ringkasan-title">Dataset & performa</h2></div><span class="helper">Model baseline: subset 20%</span></div>
+          <div class="metrics">
+            <article class="metric"><span class="metric-icon purple">▦</span><p>Total rating MovieLens</p><strong>25.000.095</strong><small>Jumlah dataset utama</small></article>
+            <article class="metric"><span class="metric-icon cyan">▤</span><p>Jumlah film</p><strong>62.423</strong><small>Metadata MovieLens 25M</small></article>
+            <article class="metric"><span class="metric-icon yellow">↘</span><p>Testing RMSE</p><strong id="rmse-number">—</strong><small id="rmse-caption">Menunggu hasil CSV</small></article>
+            <article class="metric"><span class="metric-icon pink">◉</span><p>Prediction coverage</p><strong id="coverage-number">—</strong><small id="coverage-caption">Menunggu hasil CSV</small></article>
+          </div>
+        </section>
+        <section id="rekomendasi" class="section recommendations" aria-labelledby="rekomendasi-title">
+          <div class="section-heading"><div><span class="overline">HASIL PERSONALISASI</span><h2 id="rekomendasi-title">Rekomendasi untuk User 1</h2><p>Daftar film dari hasil ALS yang telah dihitung (bukan film acak). User ID lain hanya tersedia jika rekomendasinya sudah diekspor.</p></div><span class="pill">Top 10 film</span></div>
+          <div class="tool-row"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cari judul atau genre dari rekomendasi..." autocomplete="off" aria-label="Cari judul atau genre film rekomendasi" /></label><div class="user-loader"><label for="user-id">User ID</label><input id="user-id" type="number" min="1" step="1" value="1" /><button id="user-load" type="button">Tampilkan</button></div><span class="user-selection">Pengguna: <b>#1</b> <small>hasil tersedia</small></span></div>
+          <div id="recommendations-grid" class="film-grid" aria-live="polite"><div class="empty-state"><span class="loader"></span><h3>Memuat rekomendasi asli...</h3></div></div>
+          <div class="note"><strong>Catatan ilmiah:</strong> angka ALS adalah <em>skor prediksi mentah</em>, bukan rating bintang yang dibatasi 0,5–5,0. Angka di atas 5 dapat muncul dan digunakan untuk pemeringkatan; belum ada Precision@10.</div>
+        </section>
+        <section id="analitik" class="section analytics" aria-labelledby="analitik-title">
+          <div class="section-heading"><div><span class="overline">HASIL EKSPERIMEN</span><h2 id="analitik-title">Analitik model ALS</h2><p>Perbandingan hasil pengujian subset 4% dan 20% menggunakan data MovieLens.</p></div><span class="pill outline-pill">Semakin kecil error, semakin baik</span></div>
+          <div class="analytics-layout">
+            <article class="chart-card"><h3>Perbandingan RMSE & MAE</h3><p>Nilai evaluasi pada test set masing-masing eksperimen.</p><div id="chart-rows" class="chart-rows"><div class="data-loading">Memuat data hasil eksperimen...</div></div><div class="chart-legend"><span><i class="legend-4"></i>Sampel 4%</span><span><i class="legend-20"></i>Sampel 20%</span></div></article>
+            <article class="details-card"><h3>Detail evaluasi 20%</h3><dl class="stats-list"><div><dt>Data training</dt><dd id="train-count">—</dd></div><div><dt>Data testing</dt><dd id="test-count">—</dd></div><div><dt>Prediksi valid</dt><dd id="pred-count">—</dd></div><div><dt>Training RMSE</dt><dd id="train-rmse">—</dd></div><div><dt>Training MAE</dt><dd id="train-mae">—</dd></div><div><dt>Testing MAE</dt><dd id="test-mae">—</dd></div></dl></article>
+          </div>
+          <div class="disclaimer"><span class="info-symbol">i</span><span>Eksperimen 4% dan 20% menggunakan sampel/test set yang berbeda. Grafik menunjukkan hasil masing-masing percobaan, bukan perbandingan pada test set identik. Sumber data aktual terlihat di pojok kanan atas: PostgreSQL bila terhubung, atau CSV sebagai fallback.</span></div>
+        </section>
+        <footer class="footer"><span>© 2026 Kelompok 5 — Teknik Informatika ITERA</span><span>PySpark • ALS • MovieLens 25M</span></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

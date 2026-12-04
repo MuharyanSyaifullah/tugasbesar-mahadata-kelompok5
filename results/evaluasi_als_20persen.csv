@@ -1,0 +1,2 @@
+Sampel_Persen,Jumlah_Training,Jumlah_Testing,Jumlah_Prediksi_Testing,Coverage_Persen,Training_RMSE,Training_MAE,Testing_RMSE,Testing_MAE
+20,4003291,1001205,997635,99.6434,0.7015,0.5436,0.8674,0.6721

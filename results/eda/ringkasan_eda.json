@@ -1,0 +1,14 @@
+{
+  "jumlah_rating": 25000095,
+  "jumlah_film": 62423,
+  "null_ratings": {
+    "userId": 0,
+    "movieId": 0,
+    "rating": 0,
+    "timestamp": 0
+  },
+  "rating_di_luar_0_5_5": 0,
+  "duplikasi_ekstra_user_film": 0,
+  "genre_kosong_atau_tidak_terdaftar": 5062,
+  "jumlah_pengguna_unik": 162541
+}

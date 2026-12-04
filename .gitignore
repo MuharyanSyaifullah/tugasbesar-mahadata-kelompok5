@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dataset besar
+data/
+
+# Model Spark
+models/
+
+# Arsip pengumpulan
+pengumpulan/
+*.zip
+
+# Konfigurasi rahasia
+.env
+.env.*
+!.env.example
+
+# File sementara
+*.log
+.DS_Store

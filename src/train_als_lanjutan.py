@@ -1,5 +1,6 @@
 
 import csv
+import sys
 from pathlib import Path
 
 from matplotlib.pylab import rint
@@ -281,6 +282,12 @@ try:
             f"{nomor}. {film['title']} "
             f"({film['prediksi_rating']:.2f})"
         )
+
+    print("\n=== SINKRONISASI POSTGRESQL ===")
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from database.import_results import try_sync_to_postgres
+    try_sync_to_postgres()
 
     print("\n=== SEMUA PROSES SELESAI ===")
 

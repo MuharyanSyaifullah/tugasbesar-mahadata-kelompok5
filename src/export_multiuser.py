@@ -3,6 +3,7 @@
 """
 import csv
 import os
+import sys
 from pathlib import Path
 from pyspark.sql import SparkSession, functions as F, Window
 from pyspark.sql.types import StructType, StructField, IntegerType, DoubleType, LongType
@@ -56,5 +57,9 @@ try:
                              round(float(r.prediksi_rating),4),VERSION])
     print(f'EKSPOR MULTIUSER SELESAI: {len(rows)} rekomendasi, file {OUT}')
     print('Model berbeda dari baseline 20% dan RMSE/MAE baseline tidak berlaku untuk model ini.')
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from database.import_results import try_sync_to_postgres
+    try_sync_to_postgres()
 finally:
     spark.stop()

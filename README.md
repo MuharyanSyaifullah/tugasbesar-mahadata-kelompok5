@@ -3,9 +3,9 @@
 **Tugas Besar Mahadata (IF25-40402)** · Teknik Informatika, Institut Teknologi Sumatera  
 **Kelompok 5** · Dosen pengampu: **Meida Cahyo Untoro, S.Kom., M.Kom.**
 
-> **Status proyek:** baseline PySpark ALS, EDA, dan website demo **berbasis CSV sudah memiliki hasil**.
-> Koneksi PostgreSQL, personalisasi multiuser, Precision@10, tuning, dan eksperimen kinerja paralel
-> **belum boleh diklaim selesai sebelum diuji di lingkungan anggota kelompok**.
+> **Status hasil:** baseline, tuning ALS, Precision@10, benchmark partisi, dan ekspor rekomendasi
+> multiuser memiliki artefak CSV di `results/`. Hasil yang tercatat dirangkum di bawah.
+> **PostgreSQL belum dinyatakan teruji**; keberadaan kode/API bukan bukti koneksi database berhasil.
 
 ## 1. Ringkasan
 
@@ -18,7 +18,8 @@ melatih ALS, dan mengekspor rekomendasi Top 10 ke dashboard berbasis HTML/CSS/JS
 Pada eksperimen **sampel 20%** yang sudah tercatat, metrik **RMSE testing 0,8674**,
 **MAE testing 0,6721**, dan **prediction coverage 99,6434%**.
 **Coverage bukan akurasi.** Angka ini berasal dari CSV lokal dalam `results/`, bukan bukti bahwa
-PostgreSQL atau Precision@10 sudah berhasil diuji.
+PostgreSQL sudah berhasil diuji. Nilai Precision@10 dari CSV hasil eksperimen dibahas
+terpisah beserta keterbatasan prosedur kandidatnya.
 
 ## 2. Anggota dan Peran
 
@@ -134,10 +135,19 @@ set RUN_BENCHMARK=1
 scripts\run_eval.cmd
 ```
 
-**Penting:** hasil tuning/Precision@10/benchmark belum ada dalam ZIP saat ini.
-Kode `precision_at_10.py` memakai pemilihan kandidat terbatas sehingga hasilnya
-perlu dijelaskan sebagai evaluasi ranking dengan prosedur kandidat tersebut.
-Jangan mengklaim nilai yang belum dihasilkan.
+Hasil eksperimen lanjutan yang tersimpan:
+
+| Eksperimen | Hasil tercatat |
+|---|---|
+| Tuning ALS sampel 4% | Rank 16, `maxIter=10`, `regParam=0.15`; RMSE testing 1,0576 |
+| Precision@10 | 0,0 (100 pengguna, K=10, ambang relevansi 4,0) |
+| Benchmark agregasi | 2 partisi: 0,899 dtk; 4 partisi: 0,377 dtk; 8 partisi: 0,381 dtk |
+| Rekomendasi multiuser | 200 baris rekomendasi |
+
+Tuning memilih konfigurasi berdasarkan validation set, lalu mengevaluasi konfigurasi terpilih
+pada test set. Benchmark mengukur waktu agregasi Spark, bukan waktu training ALS.
+Kode Precision@10 memakai pemilihan kandidat terbatas; nilai 0,0 harus dijelaskan sebagai
+hasil dengan prosedur kandidat tersebut, bukan evaluasi ranking seluruh katalog.
 
 ### Jalankan website (mode CSV, paling mudah)
 
@@ -273,6 +283,7 @@ sekali pada test set. Hasil tuning tersebut tidak dapat dibandingkan langsung de
 baseline lama 80:20. `scripts/finalisasi_m4.cmd` mengekspor rekomendasi multiuser
 menggunakan *model ALS 20% yang sama* dengan metrik baseline dari proses ulang tersebut.
 
-**Kejujuran status:** paket memiliki kode untuk seluruh komponen, tetapi hasil training ulang,
-PostgreSQL, benchmark, dan kepatuhan Git belum boleh dinyatakan sukses tanpa
-perintah terkait benar-benar dijalankan di perangkat yang memiliki datanya.
+**Kejujuran status:** hasil eksperimen yang tercatat dalam `results/` diringkas pada tabel
+di atas; angka tersebut adalah hasil artefak CSV dan tidak membuktikan eksperimen dapat
+direproduksi pada komputer lain. PostgreSQL belum dinyatakan teruji. Kepatuhan Git dan
+pengujian ulang pada perangkat anggota tetap perlu dibuktikan secara terpisah.

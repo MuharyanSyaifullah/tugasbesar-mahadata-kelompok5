@@ -11,13 +11,13 @@ FlickSense adalah prototipe sistem rekomendasi film personal menggunakan *Collab
 dengan algoritma Alternating Least Squares (ALS) pada Apache Spark MLlib. Data yang digunakan
 adalah MovieLens 25M yang berisi 25.000.095 rating untuk 62.423 film dari 162.541 pengguna.
 Analisis eksploratif mencakup audit data dan distribusi rating/genre/aktivitas pengguna.
-Pada eksperimen yang **tersimpan dalam CSV lama**, sampel rating 20% menghasilkan RMSE
+Pada eksperimen baseline yang tersimpan di `results/evaluasi_als_20persen.csv`,
+sampel rating 20% menghasilkan RMSE
 pengujian 0,8674, MAE 0,6721, dan prediction coverage 99,6434%. Angka coverage
 adalah persentase pasangan uji yang memperoleh prediksi, bukan akurasi model.
-Prototipe dashboard berbasis HTML, CSS, dan JavaScript memperlihatkan rekomendasi
-Top 10, metrik regresi dan ringkasan EDA. PostgreSQL, API PHP, tuning ALS,
-Precision@10, dan benchmark partisi disiapkan dalam paket; hasil implementasi akhirnya
-harus disesuaikan dengan pengujian nyata pada komputer kelompok.
+Artefak eksperimen lanjutan juga mencatat hasil tuning ALS, Precision@10,
+benchmark agregasi partisi, dan 200 rekomendasi multiuser. PostgreSQL dan API PHP
+belum dinyatakan teruji melalui koneksi database nyata.
 
 **Kata kunci:** Big Data, MovieLens 25M, PySpark, ALS, sistem rekomendasi, PostgreSQL.
 
@@ -97,31 +97,38 @@ namun belum cukup untuk menyimpulkan derajat overfitting tanpa validasi tambahan
 Perubahan hasil 4% ke 20% tidak membuktikan secara kausal pengaruh sampel
 karena kedua uji memakai subset/split berbeda.
 
-### 4.2 Hasil lanjutan (isi otomatis setelah eksperimen)
+### 4.2 Hasil eksperimen lanjutan
 
-Lihat `docs/RINGKASAN_HASIL_OTOMATIS.md` untuk nilai baru dari:
-- `results/tuning_als.csv`;
-- `results/precision_at_10.csv`;
-- `results/benchmark_partisi.csv`;
-- `results/rekomendasi_multiuser.csv`.
+Angka berikut tercatat pada artefak CSV di `results/`:
 
-**Jangan menyalin tabel benchmark/tuning tanpa file CSV hasil eksekusi nyata.**
+| Eksperimen | Hasil |
+|---|---|
+| Tuning ALS sampel 4% | Konfigurasi terbaik: rank 16, `maxIter=10`, `regParam=0.15`; RMSE validation 1,0587 dan RMSE testing 1,0576 |
+| Precision@10 | 0,0; 100 pengguna dievaluasi, K=10, ambang relevansi 4,0, 0 hit dari 1.000 rekomendasi |
+| Benchmark agregasi | 2 partisi: 0,899 detik; 4 partisi: 0,377 detik; 8 partisi: 0,381 detik |
+| Rekomendasi multiuser | 200 baris rekomendasi |
+
+Tuning memilih konfigurasi berdasarkan RMSE validation sebelum mengukur test set.
+Precision@10 menggunakan prosedur kandidat terbatas pada skrip, sehingga nilai ini
+bukan pengukuran ranking atas seluruh katalog. Benchmark mengukur agregasi Spark,
+bukan durasi training ALS. Nilai-nilai tersebut merangkum artefak hasil yang tersedia,
+bukan klaim bahwa eksperimen telah direproduksi di setiap komputer anggota.
 
 ### 4.3 Website dan basis data
 
-Frontend v2 telah diuji pada mode CSV dan menampilkan kartu film, pencarian,
-filter genre, sorting, rekomendasi pengguna dan metrik/EDA.
-Backend PHP mempunyai mode query PostgreSQL ketika konfigurasi benar, serta fallback CSV.
-Bukti pemakaian PostgreSQL memerlukan `check_db.py` dan
-`smoke_api.py --require-postgres` yang keduanya berhasil.
+Frontend v2 menyediakan mode CSV untuk kartu film, pencarian, filter genre, sorting,
+rekomendasi pengguna dan metrik/EDA. Backend PHP mempunyai mode query PostgreSQL ketika
+konfigurasi benar, serta fallback CSV. PostgreSQL belum dinyatakan teruji; klaim pemakaian
+database memerlukan `check_db.py` dan `smoke_api.py --require-postgres` yang keduanya berhasil.
 
 ## 5. Kesimpulan dan Saran
 
 Dari artefak baseline yang tersedia, model ALS mampu memprediksi sebagian besar
 pasangan pengguna–film pada test set dengan coverage 99,6434% dan RMSE 0,8674.
-Proyek menyediakan pipeline PySpark dan web prototipe; kekuatan klaim deployment
-PostgreSQL serta eksperimen paralel bergantung pada hasil uji akhir yang diperoleh
-sesudah menjalankan paket penuh.
+Artefak tuning mencatat RMSE testing 1,0576 pada sampel 4%; Precision@10 tercatat 0,0,
+benchmark agregasi 2/4/8 partisi tercatat 0,899/0,377/0,381 detik, dan ekspor
+multiuser berisi 200 rekomendasi. Hasil ini mengikuti prosedur dan konfigurasi masing-masing,
+sehingga tidak seluruhnya dapat dibandingkan langsung. PostgreSQL belum dinyatakan teruji.
 
 Pengembangan yang layak: pengujian ranking dengan kandidat yang lebih representatif,
 evaluasi cold-start, perbandingan model pada split yang sama, validasi waktu/temporal,

@@ -1,231 +1,253 @@
-# Sistem Rekomendasi Film FlickSense
+# FlickSense — Sistem Rekomendasi Film dengan PySpark ALS
 
-**Tugas Besar Mahadata (IF25-40402), Kelompok 5**  
-Program Studi Teknik Informatika, Institut Teknologi Sumatera
+**Tugas Besar Mahadata (IF25-40402)** · Teknik Informatika, Institut Teknologi Sumatera  
+**Kelompok 5** · Dosen pengampu: **Meida Cahyo Untoro, S.Kom., M.Kom.**
 
-Sistem rekomendasi film personal berbasis big data menggunakan **Apache Spark MLlib (Alternating Least Squares / ALS)** pada dataset MovieLens 25M, dilengkapi audit EDA, integrasi penyimpanan PostgreSQL, endpoint API PHP, serta dashboard web **FlickSense**.
+> **Status proyek:** baseline PySpark ALS, EDA, dan website demo **berbasis CSV sudah memiliki hasil**.
+> Koneksi PostgreSQL, personalisasi multiuser, Precision@10, tuning, dan eksperimen kinerja paralel
+> **belum boleh diklaim selesai sebelum diuji di lingkungan anggota kelompok**.
 
-## Anggota
+## 1. Ringkasan
 
-| No | Nama | NIM |
-|---:|---|---|
-| 1 | Mulya Delani | 123140019 |
-| 2 | Eka Putri Azhari Ritonga | 123140028 |
-| 3 | Gian Ivander | 123140040 |
-| 4 | Muharyan Syaifullah | 123140045 |
+FlickSense adalah prototipe **sistem rekomendasi film personal** menggunakan
+**Collaborative Filtering / Alternating Least Squares (ALS)** dengan Apache Spark MLlib.
+Dataset utama adalah **MovieLens 25M** (25.000.095 rating, 62.423 film, 162.541 pengguna).
+Pipeline melakukan audit data, mengambil subset rating 4% dan 20%, membagi train/test 80:20,
+melatih ALS, dan mengekspor rekomendasi Top 10 ke dashboard berbasis HTML/CSS/JS.
 
-## Teknologi
+Pada eksperimen **sampel 20%** yang sudah tercatat, metrik **RMSE testing 0,8674**,
+**MAE testing 0,6721**, dan **prediction coverage 99,6434%**.
+**Coverage bukan akurasi.** Angka ini berasal dari CSV lokal dalam `results/`, bukan bukti bahwa
+PostgreSQL atau Precision@10 sudah berhasil diuji.
 
-| Komponen | Teknologi | Status |
+## 2. Anggota dan Peran
+
+| Nama | NIM | Peran / kontribusi yang perlu dibuktikan | Akun Git |
+|---|---|---|---|
+| Muharyan Syaifullah | 123140045 | Eksperimen ALS / integrasi tampilan *(verifikasi lewat riwayat commit)* | [MuharyanSyaifullah](https://github.com/MuharyanSyaifullah) |
+| [Anggota 2: lengkapi] | [NIM] | [Bagian yang benar-benar dikerjakan] | [username] |
+| [Anggota 3: lengkapi] | [NIM] | [Bagian yang benar-benar dikerjakan] | [username] |
+| [Anggota 4: lengkapi] | [NIM] | [Bagian yang benar-benar dikerjakan] | [username] |
+
+**Wajib diisi sebelum pengumpulan.** Setiap anggota harus commit dengan akunnya sendiri,
+bekerja melalui *feature branch*, dan melakukan Pull Request yang diperiksa anggota lain.
+Jangan mengubah penulis/tanggal commit untuk membuat kontribusi yang tidak terjadi.
+
+## 3. Arsitektur Pipeline
+
+![Arsitektur FlickSense](docs/arsitektur.png)
+
+| Tahap | Teknologi | Berkas utama |
 |---|---|---|
-| Pemrosesan dan model | Python 3.11, Apache Spark (PySpark), Spark MLlib ALS | Berjalan |
-| Penyimpanan | PostgreSQL (`psycopg2-binary`, `.env`) | Berjalan (skema & impor hasil ALS selesai) |
-| Backend API | PHP (`web/api/`) | Tersedia (dalam integrasi) |
-| Dashboard | HTML, CSS, JavaScript | Berjalan (membaca CSV hasil ALS) |
+| Ingesti | CSV MovieLens / Spark | `scripts/get_data.py`, `src/cek_dataset.py` |
+| Pemrosesan & EDA | PySpark DataFrame, matplotlib | `src/eda_lengkap.py` |
+| Pelatihan & prediksi | Spark MLlib ALS | `src/train_als.py`, `src/train_als_lanjutan.py` |
+| Evaluasi | RegressionEvaluator, CSV | `src/train_als_lanjutan.py`, `results/` |
+| Ekspor rekomendasi | PySpark / CSV | `src/export_multiuser.py`, `results/rekomendasi_user1.csv` |
+| Penyimpanan opsional | PostgreSQL  | `database/schema.sql`, `database/import_results.py` |
+| Visualisasi | HTML, CSS, JS, API PHP opsional | `web/index.html`, `web/api/` |
 
-## Fitur dan Isi Repository
+Website **tidak otomatis melakukan training**. Ia menampilkan file hasil yang sudah dihitung.
+Saat PHP dijalankan dan PostgreSQL dikonfigurasi, API mencoba query database lalu
+fallback ke CSV jika DB tidak tersedia. Buktikan DB melalui `database/check_db.py`.
 
-- Verifikasi dan audit **EDA** penuh pada dataset MovieLens 25M (`results/eda/`).
-- Eksperimen model **Spark MLlib ALS** pada sampel 4% dan 20%.
-- Evaluasi model menggunakan **RMSE**, **MAE**, dan **prediction coverage**.
-- Skrip tambahan untuk **tuning ALS**, **Precision@10**, **ekspor multi-user**, dan **benchmark partisi Spark**.
-- Rekomendasi Top 10 yang menyaring film yang sudah diberi rating pengguna pada data training.
-- Skema PostgreSQL (`database/` dan alternatif `db/`) serta skrip impor dan verifikasi tabel.
-- Dashboard **FlickSense** untuk ringkasan dataset, metrik model, pencarian, dan Top 10 rekomendasi.
-- Skrip verifikasi kelengkapan berkas proyek (`tools/verifikasi_proyek.py`).
+## 4. Data
 
-## Struktur Repository
+- **Sumber:** GroupLens Research — [MovieLens 25M](https://grouplens.org/datasets/movielens/25m/); akses proyek 2026.
+- **Format:** CSV dengan `userId`, `movieId`, `rating` (0,5–5,0), `timestamp`; metadata `movieId`, `title`, `genres`.
+- **Ukuran:** 25.000.095 baris rating dan 62.423 film pada audit EDA.
+- **Cara memperoleh:** unduh dataset resmi, ekstrak ke `data/ml-25m/`, lihat [`data/README.md`](data/README.md).
+- **Hak penggunaan:** baca ketentuan dalam `README.txt` yang menyertai dataset MovieLens resmi. Dataset raw tidak didistribusikan ulang di GitHub.
+- **Privasi:** `userId` MovieLens adalah pengenal pseudonim; hindari mengunggah data pengguna asli.
+- `data/sample/` hanya **fixture sintetis** untuk uji format; bukan sumber angka training.
+
+## 5. Lingkungan dan Versi
+
+| Komponen | Rekomendasi / versi di requirements |
+|---|---|
+| Sistem operasi untuk langkah CMD | Windows dengan CMD / PowerShell; catat edisi aktual pada laporan |
+| Python | **3.11** dianjurkan untuk eksperimen ini |
+| Java | JDK kompatibel dengan PySpark 3.5; cek `java -version` pada perangkat |
+| Apache Spark / PySpark | `pyspark==3.5.10` |
+| Matplotlib | `matplotlib==3.11.2` |
+| PostgreSQL driver | `psycopg2-binary==2.9.13` |
+| Dotenv | `python-dotenv==1.2.4` |
+| Browser | Browser modern; PHP CLI opsional untuk mode API |
+
+*Versi Windows dan Java pada komputer anggota tidak dapat diverifikasi dari arsip.
+Tulis keluaran `ver`, `python --version`, `java -version`, `php --version`
+dalam laporan setelah uji aktual.*
+
+## 6. Cara Menjalankan Ulang
+
+### Persiapan (CMD Windows)
+
+```bat
+git clone https://github.com/MuharyanSyaifullah/tugasbesar-mahadata-kelompok5.git
+cd tugasbesar-mahadata-kelompok5
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python scripts\get_data.py
+```
+
+Perintah terakhir memverifikasi data. Jika belum ada, unduh MovieLens 25M dari situs resmi
+dan letakkan `ratings.csv` serta `movies.csv` di `data/ml-25m/`.
+
+### Jalankan pipeline eksperimen
+
+```bat
+scripts\run_pipeline.cmd
+```
+
+Untuk Bash / Git Bash:
+
+```bash
+bash scripts/get_data.sh
+bash scripts/run_pipeline.sh
+```
+
+Output yang diharapkan:
+`results/evaluasi_als_20persen.csv`, `results/rekomendasi_user1.csv`,
+`results/eda/ringkasan_eda.json`, serta grafik PNG EDA. Waktu eksekusi tergantung
+CPU/RAM/Java dan ukuran data; **catat waktu aktual** saat menjalankan, jangan menebak.
+
+### Evaluasi ringan & pengujian
+
+```bat
+scripts\run_eval.cmd
+```
+
+Atau:
+
+```bash
+bash scripts/run_eval.sh
+```
+
+Hasil uji ini hanya memeriksa struktur CSV dan fungsi dasar **tanpa mengulang training**.
+Eksperimen ekstra memerlukan data lengkap dan waktu komputasi:
+
+```bat
+set RUN_TUNING=1
+set RUN_PRECISION=1
+set RUN_BENCHMARK=1
+scripts\run_eval.cmd
+```
+
+**Penting:** hasil tuning/Precision@10/benchmark belum ada dalam ZIP saat ini.
+Kode `precision_at_10.py` memakai pemilihan kandidat terbatas sehingga hasilnya
+perlu dijelaskan sebagai evaluasi ranking dengan prosedur kandidat tersebut.
+Jangan mengklaim nilai yang belum dihasilkan.
+
+### Jalankan website (mode CSV, paling mudah)
+
+```bat
+scripts\run_web.cmd
+```
+
+Lalu buka **http://127.0.0.1:8000/web/**. Jangan membuka HTML langsung memakai `file://`.
+
+### Jalankan website dengan PHP API
+
+Jika PHP CLI tersedia:
+
+```bat
+scripts\run_web_php.cmd
+```
+
+Buka **http://127.0.0.1:8000/**.
+
+Endpoint:
+`api/recommendations.php?user_id=1`,
+`api/metrics.php`, `api/eda.php`. API memakai PostgreSQL bila koneksi benar,
+selain itu fallback ke hasil CSV yang sudah ada.
+
+### PostgreSQL (opsional, perlu database baru yang kompatibel)
+
+1. Buat database kosong bernama `flicksense` melalui pgAdmin atau PostgreSQL CLI.
+2. Salin `.env.example` ke `.env` dan isi kredensial lokal; jangan commit.
+3. Jalankan dari root proyek:
+   ```bat
+   python database\import_results.py
+   python database\check_db.py
+   ```
+4. Jalankan website mode PHP untuk menggunakan PostgreSQL.
+
+**Jangan** jalankan `schema.sql` secara membabi buta pada database anggota lain;
+`CREATE TABLE IF NOT EXISTS` tidak menyelaraskan skema lama yang berbeda.
+Struktur resmi sekarang ada di `database/schema.sql`; `db/schema.sql` adalah salinan kompatibilitas.
+
+### Reproduksibilitas
+
+- `SAMPLE=0.20` dan `SEED=42` untuk `src/train_als_lanjutan.py`.
+- `randomSplit([0.8, 0.2], seed=42)`, model ALS rank=10, maxIter=10,
+  regParam=0.1, nonnegative=True, coldStartStrategy='drop'.
+- Simpan keluaran per eksperimen dan **jangan menimpa CSV asli tanpa backup**.
+- Model ALS tidak disimpan dalam hasil eksperimen lama karena kendala Windows/Hadoop;
+  untuk inferensi baru diperlukan pelatihan atau penyimpanan model yang sudah diperbaiki.
+
+## 7. Hasil Utama
+
+| Eksperimen | Testing RMSE | Testing MAE | Keterangan |
+|---|---:|---:|---|
+| ALS, sampel 4% | 1,1002 | 0,8570 | Baseline |
+| ALS, sampel 20% | 0,8674 | 0,6721 | Baseline lanjutan |
+| Coverage sampel 20% | — | — | 997.635/1.001.205 = **99,6434%** |
+
+EDA dari seluruh MovieLens: 162.541 pengguna unik, nol null rating, nol rating di luar 0,5–5,
+nol duplikasi ekstra pasangan user-film, dan 5.062 film dengan genre kosong atau tidak
+terdaftar.
+
+**Interpretasi:** angka 99,6434% menunjukkan *prediction coverage*, **bukan akurasi 99%**.
+Hasil 4% dan 20% berasal dari test set berbeda sehingga peningkatan metrik
+tidak membuktikan keunggulan kausal ukuran sampel. Skor ALS mentah dapat melebihi rating 5,0.
+
+Lihat `results/` dan bukti grafik dalam `results/eda/`.
+
+## 8. Struktur Repositori
 
 ```text
 .
-├── README.md
-├── requirements.txt
-├── .env.example
-├── src/
-│   ├── cek_dataset.py          # Pemeriksaan dasar dataset MovieLens
-│   ├── eda_lengkap.py          # Audit EDA penuh + grafik ke results/eda/
-│   ├── train_als.py            # Eksperimen baseline ALS pada sampel 20%
-│   ├── train_als_lanjutan.py   # Evaluasi lanjutan dan output CSV/rekomendasi
-│   ├── tuning_als.py           # Tuning konfigurasi rank, maxIter, regParam
-│   ├── precision_at_10.py      # Evaluasi Precision@10 berbasis holdout
-│   ├── export_multiuser.py     # Ekspor rekomendasi Top 10 untuk banyak pengguna
-│   └── benchmark_partisi.py    # Benchmark agregasi Spark berdasarkan jumlah partisi
-├── database/
-│   ├── schema.sql              # Skema utama FlickSense (users, movies, recommendations, model_metrics)
-│   ├── import_results.py       # Impor skema, metadata film, rekomendasi, dan metrik ke PostgreSQL
-│   └── check_db.py             # Verifikasi koneksi dan jumlah baris tabel PostgreSQL
-├── db/
-│   ├── schema.sql              # Skema alternatif movierec (movies, ratings, recommendations, experiments)
-│   └── import_data.py          # Utilitas impor massal CSV via COPY
-├── results/
-│   ├── hasil_baseline.csv      # Perbandingan sampel 4% dan 20%
-│   ├── evaluasi_als_20persen.csv
-│   ├── rekomendasi_user1.csv
-│   └── eda/                    # Ringkasan JSON, CSV, dan grafik distribusi EDA
-├── tools/
-│   └── verifikasi_proyek.py    # Verifikasi kelengkapan berkas proyek dan validitas CSV
-├── web/
-│   ├── index.html
-│   ├── assets/
-│   │   ├── styles.css
-│   │   └── app.js
-│   └── api/
-│       ├── _common.php
-│       ├── metrics.php
-│       └── recommendations.php
-└── data/                       # Dataset lokal (tidak disertakan di repository)
+├── README.md                    # Templat resmi 10 bagian
+├── LICENSE                      # Pernyataan hak kode, perlu persetujuan kelompok
+├── requirements.txt             # Dependensi inti dengan versi
+├── .gitignore                   # Data mentah, model, password tidak terunggah
+├── .env.example                 # Contoh konfigurasi tanpa kredensial
+├── config/                      # Konfigurasi dan petunjuk
+├── data/README.md               # Sumber, izin, kolom, preprocessing
+├── data/sample/                 # Fixture kecil sintetis
+├── src/                         # EDA, training, tuning, evaluasi, ekspor
+├── notebooks/                   # Belum digunakan, dijaga oleh .gitkeep
+├── scripts/                     # .cmd Windows, .sh Bash, petunjuk data
+├── tests/                       # Unit test offline hasil dan skema
+├── results/                     # CSV dan grafik yang sudah diverifikasi
+├── docs/                        # Diagram, panduan Git, checklist laporan
+├── database/                    # Skema utama PostgreSQL dan importer
+├── db/                          # Shim kompatibilitas skema lama
+└── web/                         # Website FlickSense dan API PHP
 ```
 
-Folder `data/`, `models/`, `.venv/`, dan berkas `.env` sengaja tidak disertakan dan telah dimasukkan ke `.gitignore`.
+## 9. Etika, Keamanan, dan Lisensi
 
-## Dataset
+- **Jangan commit** `.env`, password, token, data mentah MovieLens besar, data pribadi,
+  atau model besar. Jika rahasia terunggah, cabut dan rotasi kredensial.
+- Raw dataset mengikuti izin penggunaan GroupLens; reproduksi dilakukan melalui unduhan resmi.
+- Model Collaborative Filtering memiliki *cold-start*, bias popularitas, serta
+  keterbatasan evaluasi pada split acak.
+- **Penggunaan AI:** alat bantu AI digunakan untuk mendukung penulisan, perapian
+  kode, dokumentasi, dan desain frontend. Setiap anggota wajib memeriksa,
+  menguji, dan dapat menjelaskan kode yang dikontribusikannya.
+- **Lisensi kode:** berkas `LICENSE` menyatakan hak cipta dilindungi sementara.
+  Kelompok perlu menyetujui lisensi akhir sesuai ketentuan dosen sebelum pengumpulan.
 
-Proyek menggunakan [MovieLens 25M](https://grouplens.org/datasets/movielens/25m/) dari GroupLens.
+## 10. Pustaka dan Ucapan Terima Kasih
 
-1. Unduh arsip `ml-25m.zip`.
-2. Ekstrak isinya.
-3. Letakkan pada struktur berikut:
+- Harper, F. M., & Konstan, J. A. (2015). *The MovieLens Datasets: History and Context.*
+  ACM Transactions on Interactive Intelligent Systems, 5(4), Article 19.
+  https://doi.org/10.1145/2827872
+- [GroupLens Research: MovieLens Datasets](https://grouplens.org/datasets/movielens/)
+- [Apache Spark MLlib — Collaborative Filtering](https://spark.apache.org/docs/3.5.0/ml-collaborative-filtering.html)
+- Apache Spark, Python, Matplotlib, PostgreSQL, PHP, dan komunitas open-source sesuai lisensinya.
 
-```text
-data/
-└── ml-25m/
-    ├── ratings.csv
-    └── movies.csv
-```
-
-Ringkasan hasil audit EDA (`results/eda/ringkasan_eda.json`):
-- Total rating: **25.000.095** (0 nilai null, 0 rating di luar rentang 0,5–5,0, 0 duplikasi pasangan user-film)
-- Jumlah film: **62.423** (5.062 film tanpa genre terdaftar)
-- Jumlah pengguna unik: **162.541**
-
-## Instalasi
-
-Disarankan menggunakan Python 3.11 dan Java JDK 17. Pastikan perintah `python` dan `java` tersedia di `PATH`.
-
-### Windows PowerShell
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-Jika aktivasi PowerShell diblokir, jalankan:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
-
-## Menjalankan Proyek
-
-Jalankan seluruh perintah dari folder root repository.
-
-### 1. Verifikasi kelengkapan proyek (tanpa dataset/DB)
-
-```powershell
-python tools/verifikasi_proyek.py
-```
-
-### 2. Pemeriksaan dataset & EDA
-
-```powershell
-python src/cek_dataset.py
-python src/eda_lengkap.py
-```
-
-### 3. Training & evaluasi ALS
-
-```powershell
-# Baseline ALS (sampel 20%)
-python src/train_als.py
-
-# Evaluasi lanjutan -> menghasilkan results/evaluasi_als_20persen.csv & results/rekomendasi_user1.csv
-python src/train_als_lanjutan.py
-```
-
-### 4. Eksperimen tambahan (opsional)
-
-```powershell
-python src/tuning_als.py
-python src/precision_at_10.py
-python src/export_multiuser.py
-python src/benchmark_partisi.py
-```
-
-## Menjalankan Dashboard
-
-Dashboard membaca berkas CSV pada folder `results/`; oleh karena itu, browser harus dilayani melalui HTTP server dari folder root repository (bukan membuka `web/index.html` langsung).
-
-```powershell
-python -m http.server 8000 --directory .
-```
-
-Buka di browser:
-
-```text
-http://localhost:8000/web/
-```
-
-Dashboard menyediakan:
-- Ringkasan jumlah rating dan jumlah film MovieLens 25M.
-- Testing RMSE dan prediction coverage pada subset 20%.
-- Rekomendasi Top 10 untuk User 1 lengkap dengan pencarian judul dan genre.
-- Grafik perbandingan RMSE dan MAE untuk sampel 4% dan 20%.
-
-## Database (PostgreSQL)
-
-Folder `database/` berisi skema utama FlickSense (`users`, `movies`, `recommendations`, `model_metrics`) yang terhubung dengan backend `web/api/`:
-
-1. Salin `.env.example` menjadi `.env`, lalu isi `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, dan `DB_PASSWORD`.
-2. Buat database `flicksense` di PostgreSQL.
-3. Jalankan impor skema, metadata film, hasil rekomendasi, dan metrik evaluasi:
-   ```powershell
-   python database/import_results.py
-   ```
-   *(Jika `data/ml-25m/movies.csv` tidak tersedia di lokal, skrip otomatis mengambil metadata film dari berkas hasil rekomendasi di `results/`.)*
-4. Verifikasi koneksi dan jumlah baris tabel:
-   ```powershell
-   python database/check_db.py
-   ```
-
-Folder `db/` juga tersedia sebagai skema alternatif (`movierec`) jika ingin melakukan impor massal via `COPY`.
-
-Data yang dimasukkan ke database hanyalah daftar film, hasil rekomendasi, dan metrik evaluasi. Berkas dataset mentah tidak dimasukkan ke repository.
-
-## Hasil Eksperimen
-
-Hasil evaluasi yang tersimpan pada `results/evaluasi_als_20persen.csv`:
-
-| Metrik | Nilai |
-|---|---:|
-| Sampel | 20% |
-| Data training | 4.003.291 |
-| Data testing | 1.001.205 |
-| Prediksi testing valid | 997.635 |
-| Prediction coverage | 99,6434% |
-| Training RMSE | 0,7015 |
-| Training MAE | 0,5436 |
-| Testing RMSE | 0,8674 |
-| Testing MAE | 0,6721 |
-
-Perbandingan sampel pada `results/hasil_baseline.csv`:
-
-| Sampel | Testing RMSE | Testing MAE |
-|---:|---:|---:|
-| 4% | 1,1002 | 0,8570 |
-| 20% | 0,8674 | 0,6721 |
-
-Eksperimen 4% dan 20% menggunakan sampel serta test set yang berbeda. Grafik dashboard menampilkan hasil masing-masing percobaan dan tidak dimaksudkan sebagai perbandingan pada test set yang identik.
-
-### Interpretasi Skor Rekomendasi
-
-Nilai `prediksi_rating` pada `rekomendasi_user1.csv` adalah **skor prediksi mentah ALS**, bukan rating bintang yang dibatasi 0,5–5,0. ALS dapat menghasilkan skor di atas 5 untuk pemeringkatan; skor tersebut digunakan untuk mengurutkan rekomendasi, bukan sebagai penilaian pengguna yang final.
-
-## Catatan & Batasan Lingkungan
-
-- Konfigurasi Spark berjalan pada `local[4]` dengan `spark.sql.shuffle.partitions=16` (skrip baseline juga mengatur `spark.driver.memory=8g`).
-- Penyimpanan model Spark di Windows masih terkendala konfigurasi Hadoop/`winutils.exe`, sehingga penyimpanan model dilewati sementara.
-- Integrasi hasil ALS ke PostgreSQL sudah berjalan melalui `database/import_results.py`, sedangkan frontend dashboard saat ini masih membaca CSV secara langsung (endpoint `web/api/` dalam tahap integrasi).
-- Skrip evaluasi peringkat (`src/precision_at_10.py`), tuning (`src/tuning_als.py`), multi-user (`src/export_multiuser.py`), dan benchmark partisi (`src/benchmark_partisi.py`) sudah tersedia di `src/`, namun keluaran CSV-nya belum disertakan di `results/`.
+**Git workflow dan persyaratan milestone:** lihat [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md)
+dan [`docs/CHECKLIST_PENGUMPULAN.md`](docs/CHECKLIST_PENGUMPULAN.md).

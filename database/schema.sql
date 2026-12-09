@@ -1,5 +1,7 @@
--- Skema mandiri FlickSense versi PostgreSQL; jangan jalankan di database teman
--- sebelum membandingkan definisi tabel mereka (CREATE IF NOT EXISTS tidak mengubah skema lama).
+-- SCHEMA KANONIK FlickSense / PostgreSQL.
+-- Jalankan pada database baru atau skema yang kompatibel saja.
+-- CREATE IF NOT EXISTS tidak memigrasikan tabel lama dengan struktur berbeda.
+-- Periksa struktur menggunakan `python database/check_db.py`.
 CREATE TABLE IF NOT EXISTS users (
     user_id INTEGER PRIMARY KEY,
     source VARCHAR(30) NOT NULL DEFAULT 'MovieLens'

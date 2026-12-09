@@ -1,0 +1,2 @@
+sample_fraction,users_evaluated,K,relevance_threshold,hits,recommendations_returned,precision_at_10
+0.04,100,10,4.0,0,1000,0.0

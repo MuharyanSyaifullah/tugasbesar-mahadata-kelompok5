@@ -1,0 +1,27 @@
+name: Pemeriksaan proyek
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Cek artefak hasil
+        run: python tools/verifikasi_proyek.py
+      - name: Uji proyek tanpa Spark / PostgreSQL
+        run: python -m unittest discover -s tests -v
+      - name: Periksa sintaks Python
+        run: python -m compileall -q src tools scripts database db tests
+      - name: Periksa sintaks JavaScript
+        run: node --check web/assets/app.js
+      - name: Periksa sintaks PHP
+        run: for f in web/api/*.php; do php -l "$f"; done
+      - name: Smoke API PHP (mode CSV)
+        run: python scripts/smoke_api.py

@@ -1,60 +1,50 @@
-"""Verifikasi berkas proyek FlickSense tanpa training atau koneksi database."""
+"""Periksa struktur standar dosen dan file hasil; tidak melatih model/akses database."""
 import csv
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
-    'src/cek_dataset.py',
-    'src/train_als.py',
-    'src/train_als_lanjutan.py',
-    'src/eda_lengkap.py',
-    'src/tuning_als.py',
-    'src/precision_at_10.py',
-    'src/benchmark_partisi.py',
-    'database/schema.sql',
-    'database/import_results.py',
-    'database/check_db.py',
-    'results/hasil_baseline.csv',
-    'results/evaluasi_als_20persen.csv',
-    'results/rekomendasi_user1.csv',
-    'web/index.html',
-    'web/assets/app.js',
-    'web/assets/styles.css',
-    'web/api/_common.php',
-    'web/api/recommendations.php',
-    'web/api/metrics.php',
-    '.env.example',
-    'requirements.txt',
+    'README.md', 'LICENSE', 'requirements.txt', '.gitignore',
+    '.env.example', 'config/contoh.env', 'data/README.md', 'data/sample/ratings.csv',
+    'data/sample/movies.csv', 'src/train_als_lanjutan.py', 'src/eda_lengkap.py',
+    'src/benchmark_partisi.py', 'src/precision_at_10.py', 'src/tuning_als.py',
+    'scripts/get_data.sh', 'scripts/run_pipeline.sh', 'scripts/run_eval.sh',
+    'scripts/run_pipeline.cmd', 'scripts/run_eval.cmd',
+    'database/schema.sql', 'database/import_results.py', 'database/check_db.py',
+    'tests/test_project.py', 'docs/arsitektur.png', 'docs/GIT_WORKFLOW.md',
+    'results/hasil_baseline.csv', 'results/evaluasi_als_20persen.csv',
+    'results/rekomendasi_user1.csv', 'web/index.html', 'web/assets/app.js',
+    'web/assets/styles.css', 'web/api/_common.php', 'web/api/recommendations.php',
+    'web/api/metrics.php', 'web/api/eda.php',
 ]
-missing = [rel for rel in REQUIRED if not (ROOT / rel).is_file()]
-print('=== VERIFIKASI FLICKSENSE ===')
-for rel in REQUIRED:
-    print(('TIDAK ADA' if rel in missing else 'OK') + ': ' + rel)
-
-checks = {
-    'results/evaluasi_als_20persen.csv': {
-        'Jumlah_Training', 'Jumlah_Testing', 'Jumlah_Prediksi_Testing',
-        'Coverage_Persen', 'Testing_RMSE', 'Testing_MAE',
-    },
+CSV_CONTRACT = {
     'results/hasil_baseline.csv': {'Sampel_Persen', 'Testing_RMSE', 'Testing_MAE'},
+    'results/evaluasi_als_20persen.csv': {'Jumlah_Training', 'Jumlah_Testing',
+        'Jumlah_Prediksi_Testing', 'Coverage_Persen', 'Testing_RMSE', 'Testing_MAE'},
     'results/rekomendasi_user1.csv': {'userId', 'movieId', 'title', 'genres', 'prediksi_rating'},
 }
-for filename, expected in checks.items():
-    path = ROOT / filename
-    if not path.is_file():
-        continue
-    with path.open('r', encoding='utf-8-sig', newline='') as f:
-        reader = csv.DictReader(f)
-        cols = set(reader.fieldnames or [])
-        n_rows = sum(1 for _ in reader)
-    invalid = expected - cols
-    if invalid or not n_rows:
-        print(f'MASALAH CSV: {filename}; kolom hilang={sorted(invalid)}; baris={n_rows}')
-        missing.append(filename)
-    else:
-        print(f'CSV VALID: {filename}; {n_rows} baris data')
+issues = []
+print('=== VERIFIKASI STRUKTUR MAHADATA ===')
+for path in REQUIRED:
+    ok = (ROOT / path).is_file()
+    print(('OK   ' if ok else 'KURANG') + '  ' + path)
+    if not ok:
+        issues.append(path)
 
-print('\nSTATUS:', 'LENGKAP UNTUK DEMO CSV' if not missing else 'BELUM LENGKAP')
-print('Catatan: verifikasi ini tidak menjalankan Spark, PHP, atau PostgreSQL.')
-sys.exit(1 if missing else 0)
+for path, columns in CSV_CONTRACT.items():
+    if not (ROOT / path).is_file():
+        continue
+    with (ROOT / path).open(encoding='utf-8-sig', newline='') as f:
+        reader = csv.DictReader(f)
+        got = set(reader.fieldnames or [])
+        count = sum(1 for _ in reader)
+    if not columns <= got or count == 0:
+        issues.append(path + ' format/baris tidak lengkap')
+    else:
+        print(f'CSV OK {path} ({count} baris)')
+print('\nSTATUS:', 'STRUKTUR PROYEK VALID' if not issues else 'MASIH ADA BERKAS KURANG')
+print('Catatan: riwayat commit, PR, tag milestone, PostgreSQL, dan training Spark harus diuji terpisah.')
+if issues:
+    print('Masalah:', ', '.join(issues))
+sys.exit(1 if issues else 0)

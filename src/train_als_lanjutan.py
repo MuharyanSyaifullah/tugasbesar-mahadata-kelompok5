@@ -1,11 +1,10 @@
-
 import csv
+import os
 import sys
 from pathlib import Path
 
-from matplotlib.pylab import rint
 from pyspark.sql import SparkSession
-from pyspark.sql import functions as F
+from pyspark.sql import functions as F, Window
 from pyspark.sql.types import (
     StructType, StructField,
     IntegerType, DoubleType, LongType
@@ -282,6 +281,38 @@ try:
             f"{nomor}. {film['title']} "
             f"({film['prediksi_rating']:.2f})"
         )
+
+    # Opsi lengkap M4: ekspor rekomendasi multiuser dari MODEL 20% yang sama.
+    # Untuk baseline lama, tetap tampilkan User 1 seperti semula.
+    if os.environ.get('EXPORT_MULTIUSER', '0') == '1':
+        users_to_export = int(os.environ.get('MULTIUSER_COUNT', '20'))
+        if not 1 <= users_to_export <= 1000:
+            raise ValueError('MULTIUSER_COUNT harus antara 1 dan 1000')
+        print(f"\n=== EKSPOR REKOMENDASI {users_to_export} USER (ALS 20%) ===")
+        users = training.select('userId').distinct().orderBy('userId').limit(users_to_export)
+        candidates = (model.recommendForUserSubset(users, 300)
+                      .select('userId', F.explode('recommendations').alias('rec'))
+                      .select('userId', F.col('rec.movieId').alias('movieId'),
+                              F.col('rec.rating').alias('prediksi_rating')))
+        watched = (training.join(users, 'userId', 'inner')
+                   .select('userId', 'movieId').distinct())
+        candidates = candidates.join(watched, ['userId', 'movieId'], 'left_anti')
+        top10 = (candidates.withColumn('urutan', F.row_number().over(
+                 Window.partitionBy('userId').orderBy(F.desc('prediksi_rating'), F.asc('movieId'))))
+                 .filter(F.col('urutan') <= 10).drop('urutan'))
+        records = (top10.join(movies, 'movieId', 'inner')
+                   .orderBy('userId', F.desc('prediksi_rating'), 'movieId').collect())
+        if not records:
+            raise RuntimeError('Tidak ada rekomendasi multiuser berhasil dihitung')
+        with (RESULTS / 'rekomendasi_multiuser.csv').open(
+                'w', newline='', encoding='utf-8-sig') as f:
+            writer = csv.writer(f)
+            writer.writerow(['userId', 'movieId', 'title', 'genres', 'prediksi_rating', 'model_version'])
+            for r in records:
+                writer.writerow([r['userId'], r['movieId'], r['title'], r['genres'],
+                                 round(float(r['prediksi_rating']), 4), 'als-sample20-v1'])
+        print(f'Berhasil mengekspor {len(records)} rekomendasi untuk ' +
+              f'{len(set(r["userId"] for r in records))} pengguna dari ALS 20%.')
 
     print("\n=== SINKRONISASI POSTGRESQL ===")
     if str(ROOT) not in sys.path:

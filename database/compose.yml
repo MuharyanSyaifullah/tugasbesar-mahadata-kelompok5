@@ -1,0 +1,21 @@
+# Container PostgreSQL lokal untuk FlickSense. Jangan commit .env.
+# Jalankan dari root: docker compose --env-file .env -f database/compose.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: "${DB_NAME:-flicksense}"
+      POSTGRES_USER: "${DB_USER:-postgres}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Isi DB_PASSWORD pada .env}"
+    volumes:
+      - flicksense_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  flicksense_pgdata:

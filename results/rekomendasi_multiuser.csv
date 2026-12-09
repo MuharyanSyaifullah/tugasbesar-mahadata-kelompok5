@@ -1,0 +1,201 @@
+﻿userId,movieId,title,genres,prediksi_rating,model_version
+1,116586,David Spade: Take the Hit (1998),Comedy,6.7809,als-sample20-v1
+1,99640,Comedy Central Roast of Bob Saget (2008),Comedy,5.5938,als-sample20-v1
+1,170653,Wild Field (2008),Drama,5.5416,als-sample20-v1
+1,117531,Watermark (2014),Documentary,5.4893,als-sample20-v1
+1,7423,Hitman Hart: Wrestling with Shadows (1998),Documentary,5.4761,als-sample20-v1
+1,86151,"Koko, a Talking Gorilla (1978)",Documentary,5.4423,als-sample20-v1
+1,191129,Alleluia! The Devil's Carnival (2016),Horror,5.3084,als-sample20-v1
+1,194160,The Carrier (1988),Drama|Horror|Thriller,5.3015,als-sample20-v1
+1,121225,I Am Ali (2014),Documentary,5.209,als-sample20-v1
+1,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,5.1812,als-sample20-v1
+2,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,5.7262,als-sample20-v1
+2,203086,Truth and Justice (2019),Drama,5.4382,als-sample20-v1
+2,192497,Swimming with Men (2018),Comedy,5.2783,als-sample20-v1
+2,116489,Out in the Dark (2012),Drama|Romance,5.2656,als-sample20-v1
+2,135510,Buster and Billie (1974),Crime|Drama,5.1998,als-sample20-v1
+2,193779,We Have Always Lived in the Castle (2018),Drama|Mystery|Thriller,5.1981,als-sample20-v1
+2,80954,Merrily We Live (1938),Comedy|Romance,5.1894,als-sample20-v1
+2,74683,Mike Bassett: England Manager (2001),Comedy,5.1888,als-sample20-v1
+2,44703,"N Word, The (2004)",Documentary,5.1706,als-sample20-v1
+2,139413,Rebound: The Legend of Earl 'The Goat' Manigault (1996),Drama,5.1706,als-sample20-v1
+3,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),5.7996,als-sample20-v1
+3,117531,Watermark (2014),Documentary,5.7758,als-sample20-v1
+3,125465,I Ought to Be in Pictures (1982),Comedy|Drama,5.7219,als-sample20-v1
+3,164791,"Signed, Sealed, Delivered (2013)",Comedy|Drama,5.7219,als-sample20-v1
+3,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,5.6851,als-sample20-v1
+3,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.5973,als-sample20-v1
+3,116586,David Spade: Take the Hit (1998),Comedy,5.5461,als-sample20-v1
+3,175169,Rumble: The Indians Who Rocked the World (2017),Documentary,5.5447,als-sample20-v1
+3,128187,Freedom Song (2000),Drama,5.4918,als-sample20-v1
+3,86288,"Day the Universe Changed, The (1985)",Documentary,5.4067,als-sample20-v1
+4,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.5382,als-sample20-v1
+4,71141,Airbag (1997),Action|Comedy|Crime|Thriller,5.506,als-sample20-v1
+4,116586,David Spade: Take the Hit (1998),Comedy,5.3721,als-sample20-v1
+4,34231,Fighter in the Wind (2004),Action|Drama,5.3227,als-sample20-v1
+4,117531,Watermark (2014),Documentary,5.2699,als-sample20-v1
+4,126955,Light Is Calling (2004),(no genres listed),5.2358,als-sample20-v1
+4,177209,Acı Aşk (2009),Drama,5.2354,als-sample20-v1
+4,157969,Glass: A Portrait of Philip in Twelve Parts (2007),Documentary,5.139,als-sample20-v1
+4,147966,Tarzan's Fight for Life (1958),Action|Adventure,5.1223,als-sample20-v1
+4,169816,Day of the Panther (1988),Action,5.1223,als-sample20-v1
+5,116586,David Spade: Take the Hit (1998),Comedy,6.1702,als-sample20-v1
+5,170653,Wild Field (2008),Drama,6.1316,als-sample20-v1
+5,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,6.0163,als-sample20-v1
+5,126955,Light Is Calling (2004),(no genres listed),5.958,als-sample20-v1
+5,194160,The Carrier (1988),Drama|Horror|Thriller,5.8512,als-sample20-v1
+5,117531,Watermark (2014),Documentary,5.8474,als-sample20-v1
+5,177209,Acı Aşk (2009),Drama,5.843,als-sample20-v1
+5,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),5.7679,als-sample20-v1
+5,187445,Snuff (1976),Horror|Thriller,5.7453,als-sample20-v1
+5,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,5.7175,als-sample20-v1
+6,136880,Vaastupurush,(no genres listed),5.79,als-sample20-v1
+6,182269,Coal Black and de Sebben Dwarfs (1943),Animation|Comedy,5.7465,als-sample20-v1
+6,194883,The Go-Betweens: Right Here (2017),Documentary,5.569,als-sample20-v1
+6,123200,Jim Jefferies: I Swear to God (2009),Comedy,5.5551,als-sample20-v1
+6,197407,Suite Dreams (2006),Comedy|Drama|Romance,5.4841,als-sample20-v1
+6,76156,Yuki & Nina (2009),Drama,5.2318,als-sample20-v1
+6,192089,"National Theatre Live: One Man, Two Guvnors (2011)",Comedy,5.2183,als-sample20-v1
+6,117531,Watermark (2014),Documentary,5.1921,als-sample20-v1
+6,194160,The Carrier (1988),Drama|Horror|Thriller,5.1807,als-sample20-v1
+6,8794,"Unfinished Piece for a Player Piano, An (Neokonchennaya pyesa dlya mekhanicheskogo pianino) (1977)",Drama,5.178,als-sample20-v1
+7,117531,Watermark (2014),Documentary,5.792,als-sample20-v1
+7,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,5.7435,als-sample20-v1
+7,193779,We Have Always Lived in the Castle (2018),Drama|Mystery|Thriller,5.7206,als-sample20-v1
+7,7422,"Love and Anarchy (Film d'amore e d'anarchia, ovvero 'stamattina alle 10 in via dei Fiori nella nota casa di tolleranza...') (1973)",Comedy|Drama|Romance,5.69,als-sample20-v1
+7,33191,Jubal (1956),Western,5.5597,als-sample20-v1
+7,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.3965,als-sample20-v1
+7,197407,Suite Dreams (2006),Comedy|Drama|Romance,5.3798,als-sample20-v1
+7,8659,Brief Crossing (Brève traversée) (2001),Comedy|Drama|Romance,5.337,als-sample20-v1
+7,62206,Supermarket Woman (Sûpâ no onna) (1996),Comedy,5.3316,als-sample20-v1
+7,73194,"Whole Night, A (Toute une nuit) (1982)",Drama,5.3203,als-sample20-v1
+8,116586,David Spade: Take the Hit (1998),Comedy,5.8633,als-sample20-v1
+8,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.3858,als-sample20-v1
+8,117531,Watermark (2014),Documentary,5.262,als-sample20-v1
+8,182485,Cook-Off! (2017),Comedy,5.2019,als-sample20-v1
+8,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),5.186,als-sample20-v1
+8,203086,Truth and Justice (2019),Drama,5.0843,als-sample20-v1
+8,109887,"Great Passage, The (Fune wo amu) (2013)",Drama,5.0579,als-sample20-v1
+8,81443,Counsellor at Law (1933),Drama,5.0206,als-sample20-v1
+8,105011,"Story of Maths, The (2008)",Documentary,4.9919,als-sample20-v1
+8,194160,The Carrier (1988),Drama|Horror|Thriller,4.9894,als-sample20-v1
+9,86288,"Day the Universe Changed, The (1985)",Documentary,6.3735,als-sample20-v1
+9,192497,Swimming with Men (2018),Comedy,6.0203,als-sample20-v1
+9,179115,The Workshop (2017),(no genres listed),5.9501,als-sample20-v1
+9,203086,Truth and Justice (2019),Drama,5.9455,als-sample20-v1
+9,74683,Mike Bassett: England Manager (2001),Comedy,5.9363,als-sample20-v1
+9,120274,America: Imagine the World Without Her (2014),Documentary,5.9222,als-sample20-v1
+9,193779,We Have Always Lived in the Castle (2018),Drama|Mystery|Thriller,5.9191,als-sample20-v1
+9,135510,Buster and Billie (1974),Crime|Drama,5.9092,als-sample20-v1
+9,44703,"N Word, The (2004)",Documentary,5.906,als-sample20-v1
+9,139413,Rebound: The Legend of Earl 'The Goat' Manigault (1996),Drama,5.906,als-sample20-v1
+10,116586,David Spade: Take the Hit (1998),Comedy,5.8343,als-sample20-v1
+10,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,5.6103,als-sample20-v1
+10,177209,Acı Aşk (2009),Drama,5.4015,als-sample20-v1
+10,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),5.3909,als-sample20-v1
+10,126955,Light Is Calling (2004),(no genres listed),5.3747,als-sample20-v1
+10,182287,Porky in Egypt (1938),Animation|Children|Comedy,5.3594,als-sample20-v1
+10,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.1776,als-sample20-v1
+10,170653,Wild Field (2008),Drama,5.1307,als-sample20-v1
+10,158850,Louis Theroux: America's Most Dangerous Pets (2011),Documentary,5.0816,als-sample20-v1
+10,117531,Watermark (2014),Documentary,5.0701,als-sample20-v1
+11,194160,The Carrier (1988),Drama|Horror|Thriller,6.1372,als-sample20-v1
+11,203086,Truth and Justice (2019),Drama,5.9146,als-sample20-v1
+11,152043,Leader (2010),Drama|Romance,5.6332,als-sample20-v1
+11,117531,Watermark (2014),Documentary,5.3701,als-sample20-v1
+11,66389,AmericanEast (2008),Drama,5.3647,als-sample20-v1
+11,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,5.339,als-sample20-v1
+11,193371,Leading Lady Parts (2018),Comedy,5.2899,als-sample20-v1
+11,76778,Rembrandt's J'accuse (2008),Documentary|Mystery,5.2538,als-sample20-v1
+11,176701,Williams (2017),Documentary,5.2369,als-sample20-v1
+11,150322,Paa (2009),Children|Drama,5.227,als-sample20-v1
+12,117531,Watermark (2014),Documentary,5.5105,als-sample20-v1
+12,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.4542,als-sample20-v1
+12,116586,David Spade: Take the Hit (1998),Comedy,5.3763,als-sample20-v1
+12,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),5.3312,als-sample20-v1
+12,194160,The Carrier (1988),Drama|Horror|Thriller,5.1737,als-sample20-v1
+12,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,5.112,als-sample20-v1
+12,197407,Suite Dreams (2006),Comedy|Drama|Romance,5.0776,als-sample20-v1
+12,192089,"National Theatre Live: One Man, Two Guvnors (2011)",Comedy,5.0592,als-sample20-v1
+12,194883,The Go-Betweens: Right Here (2017),Documentary,5.0588,als-sample20-v1
+12,128187,Freedom Song (2000),Drama,5.005,als-sample20-v1
+13,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),5.8662,als-sample20-v1
+13,116586,David Spade: Take the Hit (1998),Comedy,5.8431,als-sample20-v1
+13,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.7279,als-sample20-v1
+13,117531,Watermark (2014),Documentary,5.531,als-sample20-v1
+13,177209,Acı Aşk (2009),Drama,5.4645,als-sample20-v1
+13,182485,Cook-Off! (2017),Comedy,5.3861,als-sample20-v1
+13,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,5.3632,als-sample20-v1
+13,126955,Light Is Calling (2004),(no genres listed),5.3618,als-sample20-v1
+13,128187,Freedom Song (2000),Drama,5.2951,als-sample20-v1
+13,197887,Towed in a Hole (1932),Comedy,5.2361,als-sample20-v1
+14,117531,Watermark (2014),Documentary,5.9726,als-sample20-v1
+14,125465,I Ought to Be in Pictures (1982),Comedy|Drama,5.9646,als-sample20-v1
+14,164791,"Signed, Sealed, Delivered (2013)",Comedy|Drama,5.9646,als-sample20-v1
+14,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.9493,als-sample20-v1
+14,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),5.9466,als-sample20-v1
+14,170653,Wild Field (2008),Drama,5.9369,als-sample20-v1
+14,116586,David Spade: Take the Hit (1998),Comedy,5.9311,als-sample20-v1
+14,126955,Light Is Calling (2004),(no genres listed),5.9053,als-sample20-v1
+14,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,5.8372,als-sample20-v1
+14,177209,Acı Aşk (2009),Drama,5.8158,als-sample20-v1
+15,126955,Light Is Calling (2004),(no genres listed),7.0685,als-sample20-v1
+15,117531,Watermark (2014),Documentary,6.5971,als-sample20-v1
+15,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,6.49,als-sample20-v1
+15,161173,Outlaws and Angels (2016),Drama|Thriller|Western,6.3704,als-sample20-v1
+15,175169,Rumble: The Indians Who Rocked the World (2017),Documentary,6.3298,als-sample20-v1
+15,192431,The Eyes of Orson Welles (2018),Documentary,6.3109,als-sample20-v1
+15,125465,I Ought to Be in Pictures (1982),Comedy|Drama,6.2825,als-sample20-v1
+15,164791,"Signed, Sealed, Delivered (2013)",Comedy|Drama,6.2825,als-sample20-v1
+15,141896,Psychopathia Sexualis (2006),Drama|Romance,6.2608,als-sample20-v1
+15,196097,The Zen Diaries of Garry Shandling: Parts 1 & 2,Comedy|Documentary,6.2597,als-sample20-v1
+16,116586,David Spade: Take the Hit (1998),Comedy,6.1239,als-sample20-v1
+16,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.8286,als-sample20-v1
+16,117531,Watermark (2014),Documentary,5.639,als-sample20-v1
+16,170653,Wild Field (2008),Drama,5.6357,als-sample20-v1
+16,126955,Light Is Calling (2004),(no genres listed),5.5846,als-sample20-v1
+16,194160,The Carrier (1988),Drama|Horror|Thriller,5.5829,als-sample20-v1
+16,177209,Acı Aşk (2009),Drama,5.5754,als-sample20-v1
+16,187445,Snuff (1976),Horror|Thriller,5.4081,als-sample20-v1
+16,105011,"Story of Maths, The (2008)",Documentary,5.3946,als-sample20-v1
+16,34231,Fighter in the Wind (2004),Action|Drama,5.394,als-sample20-v1
+17,86288,"Day the Universe Changed, The (1985)",Documentary,4.7148,als-sample20-v1
+17,146112,Ittefaq,(no genres listed),4.3454,als-sample20-v1
+17,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,4.3328,als-sample20-v1
+17,125465,I Ought to Be in Pictures (1982),Comedy|Drama,4.1712,als-sample20-v1
+17,164791,"Signed, Sealed, Delivered (2013)",Comedy|Drama,4.1712,als-sample20-v1
+17,147452,Coldwater (2013),Drama|Thriller,4.1481,als-sample20-v1
+17,77141,"Farewell to Arms, A (1957)",Drama|Romance|War,4.1006,als-sample20-v1
+17,71096,Detective (Détective) (1985),Crime|Drama,4.034,als-sample20-v1
+17,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),3.9936,als-sample20-v1
+17,182485,Cook-Off! (2017),Comedy,3.9928,als-sample20-v1
+18,187445,Snuff (1976),Horror|Thriller,5.3014,als-sample20-v1
+18,125465,I Ought to Be in Pictures (1982),Comedy|Drama,5.2047,als-sample20-v1
+18,164791,"Signed, Sealed, Delivered (2013)",Comedy|Drama,5.2047,als-sample20-v1
+18,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),5.0719,als-sample20-v1
+18,27217,Radiohead: Meeting People Is Easy (1998),Documentary,5.0544,als-sample20-v1
+18,177209,Acı Aşk (2009),Drama,5.0247,als-sample20-v1
+18,161173,Outlaws and Angels (2016),Drama|Thriller|Western,5.0114,als-sample20-v1
+18,182485,Cook-Off! (2017),Comedy,4.9913,als-sample20-v1
+18,109887,"Great Passage, The (Fune wo amu) (2013)",Drama,4.9779,als-sample20-v1
+18,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,4.9432,als-sample20-v1
+19,117531,Watermark (2014),Documentary,5.1768,als-sample20-v1
+19,126955,Light Is Calling (2004),(no genres listed),5.1515,als-sample20-v1
+19,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.0662,als-sample20-v1
+19,102323,"Grin Without a Cat, A (Fond de l'air est rouge, Le) (1977)",Documentary,4.972,als-sample20-v1
+19,157969,Glass: A Portrait of Philip in Twelve Parts (2007),Documentary,4.8735,als-sample20-v1
+19,141896,Psychopathia Sexualis (2006),Drama|Romance,4.8476,als-sample20-v1
+19,116586,David Spade: Take the Hit (1998),Comedy,4.8447,als-sample20-v1
+19,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),4.8057,als-sample20-v1
+19,73194,"Whole Night, A (Toute une nuit) (1982)",Drama,4.791,als-sample20-v1
+19,153014,Nightfall (1999),(no genres listed),4.791,als-sample20-v1
+20,203086,Truth and Justice (2019),Drama,6.006,als-sample20-v1
+20,176701,Williams (2017),Documentary,5.8783,als-sample20-v1
+20,167770,Christmas Time In South Park (2000),(no genres listed),5.7241,als-sample20-v1
+20,196097,The Zen Diaries of Garry Shandling: Parts 1 & 2,Comedy|Documentary,5.6469,als-sample20-v1
+20,157787,.hack Liminality: In the Case of Mai Minase,(no genres listed),5.6221,als-sample20-v1
+20,44703,"N Word, The (2004)",Documentary,5.5696,als-sample20-v1
+20,139413,Rebound: The Legend of Earl 'The Goat' Manigault (1996),Drama,5.5696,als-sample20-v1
+20,193779,We Have Always Lived in the Castle (2018),Drama|Mystery|Thriller,5.5668,als-sample20-v1
+20,113632,"Other F Word, The (2011)",Comedy|Documentary|Drama,5.509,als-sample20-v1
+20,135510,Buster and Billie (1974),Crime|Drama,5.505,als-sample20-v1

@@ -1,0 +1,4 @@
+sample_fraction,rank,maxIter,regParam,train_count,validation_count,test_count,validation_valid_count,validation_coverage_pct,validation_rmse,validation_mae,train_seconds,selected_by_validation,test_valid_count,test_coverage_pct,test_rmse,test_mae
+0.04,8,8,0.1,700139,149740,150404,140833,94.0517,1.1381,0.8859,6.61,0,,,,
+0.04,10,10,0.1,700139,149740,150404,140833,94.0517,1.1277,0.8789,5.49,0,,,,
+0.04,16,10,0.15,700139,149740,150404,140833,94.0517,1.0587,0.8307,6.41,1,141300,93.947,1.0576,0.8302

@@ -1,25 +1,41 @@
-# Python
+# Python / virtual env
 .venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
+*.egg-info/
 
-# Dataset besar
-data/
-
-# Model Spark
+# Large datasets and model outputs (but keep data/README and data/sample)
+data/ml-25m/
+data/*.zip
+data/*.parquet
+data/raw/
+data/processed/
+*.parquet
 models/
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
 
-# Arsip pengumpulan
+# Local archives & submission drafts
 pengumpulan/
 *.zip
 
-# Konfigurasi rahasia
+# Secrets
 .env
 .env.*
 !.env.example
+config/*.env
+!config/contoh.env
 
-# File sementara
-*.log
-.DS_Store
+# Spark / OS leftovers
+*.crc
+._*
+# Generated local database volumes
+database/pgdata/

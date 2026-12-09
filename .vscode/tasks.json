@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "FlickSense: Verifikasi proyek",
+      "type": "shell",
+      "command": "python",
+      "args": ["tools/verifikasi_proyek.py"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "FlickSense: Unit tests",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "unittest", "discover", "-s", "tests", "-v"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "FlickSense: Website CSV",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "http.server", "8000", "--bind", "127.0.0.1"],
+      "problemMatcher": [],
+      "isBackground": true
+    }
+  ]
+}

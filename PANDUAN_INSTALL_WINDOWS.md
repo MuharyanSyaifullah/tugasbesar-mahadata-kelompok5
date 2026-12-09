@@ -1,4 +1,4 @@
-# Cara memasang FlickSense v2 di folder Tubes (Windows CMD / VS Code)
+# Cara memasang FlickSense versi final gabungan di folder Tubes (Windows CMD / VS Code)
 
 Paket ZIP dibuat **tanpa folder pembungkus**. Ekstrak isi ZIP langsung ke folder
 `D:\Kuliah\Semester-7\Mahadata\Tubes` sehingga `README.md`, `src`, `web` sejajar.
@@ -32,7 +32,7 @@ Di CMD VS Code:
 
 ```cmd
 cd /d D:\Kuliah\Semester-7\Mahadata\Tubes
-tar -xf FlickSense_Mahadata_v2_Standar_Dosen.zip -C .
+tar -xf FlickSense_Mahadata_FULL_M4.zip -C .
 ```
 
 Ekstrak/izinkan replace untuk berkas proyek lama **hanya setelah backup dan
@@ -76,7 +76,14 @@ Perubahan perlu di-commit pada **branch fitur yang sebenarnya** dan digabung via
 Request review minimal satu anggota lain (aturan dosen). JANGAN force-push `main`.
 ZIP ini bukan riwayat Git dan tidak otomatis menciptakan PR/commit tiap anggota.
 
-## 6. Masih perlu dilakukan sebelum submit
+## 6. Finalisasi M4 yang dikerjakan sendiri
+
+Baca `docs/FINALISASI_SENDIRI.md`. Jalankan cek cepat dengan
+`python scripts\finalisasi_m4.py`, dan semua eksperimen memakai
+`scripts\finalisasi_m4.cmd`. Untuk database opsional, gunakan
+`database/compose.yml` dan `python scripts\finalisasi_m4.py --postgres`.
+
+## 7. Masih perlu dilakukan sebelum submit
 
 - Isi semua identitas anggota/NIM/akun Git di README.
 - Konfirmasi pilihan LICENSE dengan anggota kelompok dan dosen.

@@ -37,3 +37,13 @@ git branch -a
 git tag -l
 git log --all --oneline --decorate
 ```
+
+## Tambahan untuk paket finalisasi mandiri
+
+- [ ] `python scripts/finalisasi_m4.py` lulus di laptop dan bukti output disimpan.
+- [ ] `scripts/finalisasi_m4.cmd` berhasil sampai akhir pada MovieLens 25M, atau tulis kegagalan aktual.
+- [ ] `results/rekomendasi_multiuser.csv`, `results/benchmark_partisi.csv`,
+      `results/tuning_als.csv`, `results/precision_at_10.csv` **benar-benar dihasilkan**.
+- [ ] `python database/check_db.py` dan `python scripts/smoke_api.py --require-postgres` lulus.
+- [ ] `docs/RINGKASAN_HASIL_OTOMATIS.md` sesuai hasil CSV terbaru.
+- [ ] Final commit direview lalu ditag `v1.0-final` setelah semua syarat dipenuhi.

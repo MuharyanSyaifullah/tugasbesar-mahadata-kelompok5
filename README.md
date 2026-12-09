@@ -251,3 +251,28 @@ Lihat `results/` dan bukti grafik dalam `results/eda/`.
 
 **Git workflow dan persyaratan milestone:** lihat [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md)
 dan [`docs/CHECKLIST_PENGUMPULAN.md`](docs/CHECKLIST_PENGUMPULAN.md).
+
+---
+
+## Alur finalisasi mandiri M4 (versi paket gabungan)
+
+Paket ini menyatukan **frontend, backend/API, PostgreSQL, ALS, evaluasi, benchmark,
+script, dan test**. Semua coding lanjutan boleh dikerjakan oleh satu anggota yang
+benar-benar mengerjakannya; sejarah kontribusi dan persetujuan reviewer tetap asli.
+
+- **Cek cepat tanpa Spark/DB:** `python scripts/finalisasi_m4.py`.
+- **Eksperimen M4 penuh:** `scripts/finalisasi_m4.cmd` (MovieLens 25M + JDK + PySpark).
+- **PostgreSQL opsional dengan Docker:** `docker compose --env-file .env -f database/compose.yml up -d`.
+- **Uji database nyata:** `python database/check_db.py`, lalu `python scripts/smoke_api.py --require-postgres`.
+- **Hasil dan klaim:** baca `docs/RINGKASAN_HASIL_OTOMATIS.md` dan periksa setiap CSV.
+- **Instruksi CMD dan Git lengkap:** [`docs/FINALISASI_SENDIRI.md`](docs/FINALISASI_SENDIRI.md).
+
+**Pembaruan metodologi:** `src/tuning_als.py` sekarang memilih konfigurasi dari
+validation set (70% train / 15% validation / 15% test), lalu menguji model terbaik
+sekali pada test set. Hasil tuning tersebut tidak dapat dibandingkan langsung dengan
+baseline lama 80:20. `scripts/finalisasi_m4.cmd` mengekspor rekomendasi multiuser
+menggunakan *model ALS 20% yang sama* dengan metrik baseline dari proses ulang tersebut.
+
+**Kejujuran status:** paket memiliki kode untuk seluruh komponen, tetapi hasil training ulang,
+PostgreSQL, benchmark, dan kepatuhan Git belum boleh dinyatakan sukses tanpa
+perintah terkait benar-benar dijalankan di perangkat yang memiliki datanya.

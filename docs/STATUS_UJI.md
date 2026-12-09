@@ -22,3 +22,14 @@
 - CSS poster ilustratif, bukan artwork film asli atau bukti model.
 - Data judul dan skor dari CSV ALS asli; tidak ada data film palsu pada web.
 - Semua analitik berasal dari CSV hasil eksperimen asli.
+
+## Paket gabungan M4
+
+- Tes offline terbaru mencakup 13 unittest, verifikasi struktur, pemeriksaan sintaks,
+  serta smoke API PHP lokal jika tersedia.
+- Tuning menggunakan validation set, bukan memilih dari RMSE test.
+- Ekspor multiuser dilakukan dari model ALS 20% yang sama jika menjalankan skrip finalisasi penuh.
+- Integrasi PostgreSQL dapat diuji melalui `database/compose.yml`, import Python,
+  pemeriksaan skema, dan smoke API wajib `source=postgresql`.
+- Catatan pengujian lokal paket ini **bukan** bukti pengujian ulang Spark, Docker,
+  koneksi PostgreSQL, dan fitur web pada laptop pemilik proyek.

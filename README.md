@@ -62,7 +62,7 @@ fallback ke CSV jika DB tidak tersedia. Buktikan DB melalui `database/check_db.p
 - **Privasi:** `userId` MovieLens adalah pengenal pseudonim; hindari mengunggah data pengguna asli.
 - `data/sample/` hanya **fixture sintetis** untuk uji format; bukan sumber angka training.
 
-## 5. Lingkungan
+## 5. Lingkungan dan Versi
 - **Python:** rekomendasi Python 3.11; cek versi aktual dengan `python --version`.
 - **Apache Spark / PySpark:** baca nilai terkunci pada `requirements.txt` dan verifikasi dengan `python -c "import pyspark; print(pyspark.__version__)"`.
 - **Java JDK:** cocokkan dengan versi yang didukung Spark yang digunakan.
@@ -191,7 +191,6 @@ Struktur resmi sekarang ada di `database/schema.sql`; `db/schema.sql` adalah sal
 
 ## 7. Hasil Utama
 
-|## 7. Hasil utama
 | Eksperimen | Metrik | Hasil |
 |---|---|---:|
 | Baseline ALS, sampel 20% | RMSE / MAE uji | 0,8674 / 0,6721 |

@@ -26,9 +26,9 @@ terpisah beserta keterbatasan prosedur kandidatnya.
 | Nama | NIM | Peran / kontribusi yang perlu dibuktikan | Akun Git |
 |---|---|---|---|
 | Muharyan Syaifullah | 123140045 | Eksperimen ALS / integrasi tampilan *(verifikasi lewat riwayat commit)* | [MuharyanSyaifullah](https://github.com/MuharyanSyaifullah) |
-| Mulya Delani | 123140019 | Koordinasi kelompok, dokumentasi, serta kajian etika dan privasi data | [username] |
-| Eka Putri Azhari Ritonga | 123140028 | Pemrosesan data menggunakan Spark SQL, pengembangan model ALS, dan evaluasi rekomendasi | [username] |
-| Gian Ivander | 123140040 | Ingesti dataset MovieLens25M, IMDb, dan TMDB, penyimpanan MongoDB, serta pengelolaan data| [username] |
+| Mulya Delani | 123140019 | Koordinasi kelompok, dokumentasi, serta kajian etika dan privasi data | [mulyadelani ](https://github.com/mulyadelani)|
+| Eka Putri Azhari Ritonga | 123140028 | Pemrosesan data menggunakan Spark SQL, pengembangan model ALS, dan evaluasi rekomendasi | [EkaPutriAzhari13](https://github.com/EkaPutriAzhari13) |
+| Gian Ivander | 123140040 | Ingesti dataset MovieLens25M, IMDb, dan TMDB, penyimpanan MongoDB, serta pengelolaan data| [Iyann134](https://github.com/Iyann134) |
 
 **Wajib diisi sebelum pengumpulan.** Setiap anggota harus commit dengan akunnya sendiri,
 bekerja melalui *feature branch*, dan melakukan Pull Request yang diperiksa anggota lain.

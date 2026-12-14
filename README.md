@@ -23,12 +23,12 @@ terpisah beserta keterbatasan prosedur kandidatnya.
 
 ## 2. Anggota dan Peran
 
-| Nama | NIM | Peran / kontribusi yang perlu dibuktikan | Akun Git |
+| Nama | NIM | Peran | Akun Git |
 |---|---|---|---|
-| Muharyan Syaifullah | 123140045 | Eksperimen ALS / integrasi tampilan *(verifikasi lewat riwayat commit)* | [MuharyanSyaifullah](https://github.com/MuharyanSyaifullah) |
-| Mulya Delani | 123140019 | Koordinasi kelompok, dokumentasi, serta kajian etika dan privasi data | [mulyadelani ](https://github.com/mulyadelani)|
-| Eka Putri Azhari Ritonga | 123140028 | Pemrosesan data menggunakan Spark SQL, pengembangan model ALS, dan evaluasi rekomendasi | [EkaPutriAzhari13](https://github.com/EkaPutriAzhari13) |
-| Gian Ivander | 123140040 | Ingesti dataset MovieLens25M, IMDb, dan TMDB, penyimpanan MongoDB, serta pengelolaan data| [Iyann134](https://github.com/Iyann134) |
+| Muharyan Syaifullah | 123140045 | Eksperimen ALS / integrasi tampilan, Pengembang Pemodelan PySpark, Aplikasi Web & Finalisasi  | [MuharyanSyaifullah](https://github.com/MuharyanSyaifullah) |
+| Mulya Delani | 123140019 | Inisiator Repositori & Dokumentasi Teknis  | [mulyadelani ](https://github.com/mulyadelani)|
+| Eka Putri Azhari Ritonga | 123140028 | Pengelola Struktur Basis Data & Dokumentasi Awal  | [EkaPutriAzhari13](https://github.com/EkaPutriAzhari13) |
+| Gian Ivander | 123140040 | Pengembang Integrasi Basis Data & Pipeline Sinkronisasi | [Iyann134](https://github.com/Iyann134) |
 
 **Wajib diisi sebelum pengumpulan.** Setiap anggota harus commit dengan akunnya sendiri,
 bekerja melalui *feature branch*, dan melakukan Pull Request yang diperiksa anggota lain.
@@ -62,18 +62,11 @@ fallback ke CSV jika DB tidak tersedia. Buktikan DB melalui `database/check_db.p
 - **Privasi:** `userId` MovieLens adalah pengenal pseudonim; hindari mengunggah data pengguna asli.
 - `data/sample/` hanya **fixture sintetis** untuk uji format; bukan sumber angka training.
 
-## 5. Lingkungan dan Versi
-
-| Komponen | Rekomendasi / versi di requirements |
-|---|---|
-| Sistem operasi untuk langkah CMD | Windows dengan CMD / PowerShell; catat edisi aktual pada laporan |
-| Python | **3.11** dianjurkan untuk eksperimen ini |
-| Java | JDK kompatibel dengan PySpark 3.5; cek `java -version` pada perangkat |
-| Apache Spark / PySpark | `pyspark==3.5.10` |
-| Matplotlib | `matplotlib==3.11.2` |
-| PostgreSQL driver | `psycopg2-binary==2.9.13` |
-| Dotenv | `python-dotenv==1.2.4` |
-| Browser | Browser modern; PHP CLI opsional untuk mode API |
+## 5. Lingkungan
+- **Python:** rekomendasi Python 3.11; cek versi aktual dengan `python --version`.
+- **Apache Spark / PySpark:** baca nilai terkunci pada `requirements.txt` dan verifikasi dengan `python -c "import pyspark; print(pyspark.__version__)"`.
+- **Java JDK:** cocokkan dengan versi yang didukung Spark yang digunakan.
+- **OS, seed, hardware:** harus dicatat menurut lingkungan eksperimen sebenarnya; jangan mengisi versi atau seed hasil dugaan.
 
 *Versi Windows dan Java pada komputer anggota tidak dapat diverifikasi dari arsip.
 Tulis keluaran `ver`, `python --version`, `java -version`, `php --version`
@@ -198,19 +191,20 @@ Struktur resmi sekarang ada di `database/schema.sql`; `db/schema.sql` adalah sal
 
 ## 7. Hasil Utama
 
-| Eksperimen | Testing RMSE | Testing MAE | Keterangan |
-|---|---:|---:|---|
-| ALS, sampel 4% | 1,1002 | 0,8570 | Baseline |
-| ALS, sampel 20% | 0,8674 | 0,6721 | Baseline lanjutan |
-| Coverage sampel 20% | — | — | 997.635/1.001.205 = **99,6434%** |
+|## 7. Hasil utama
+| Eksperimen | Metrik | Hasil |
+|---|---|---:|
+| Baseline ALS, sampel 20% | RMSE / MAE uji | 0,8674 / 0,6721 |
+| Baseline ALS, sampel 20% | Prediction coverage | 99,6434% |
+| Baseline sampel 4% | RMSE / MAE uji | 1,1002 / 0,8570 |
+| Tuning sampel 4%, rank 16, iter 10, reg 0,15 | RMSE / MAE uji | 1,0576 / 0,8302 |
+| Evaluasi ranking 100 pengguna | Precision@10 | 0,0 |
+| Benchmark agregasi, 2 partisi | Waktu | 0,899 detik |
+| Benchmark agregasi, 4 partisi | Waktu / speedup dari 2 | 0,377 detik / 2,38× |
+| Benchmark agregasi, 8 partisi | Waktu / speedup dari 2 | 0,381 detik / 2,36× |
+| Ekspor rekomendasi multiuser | Jumlah keluaran | 200 baris / 20 pengguna |
 
-EDA dari seluruh MovieLens: 162.541 pengguna unik, nol null rating, nol rating di luar 0,5–5,
-nol duplikasi ekstra pasangan user-film, dan 5.062 film dengan genre kosong atau tidak
-terdaftar.
-
-**Interpretasi:** angka 99,6434% menunjukkan *prediction coverage*, **bukan akurasi 99%**.
-Hasil 4% dan 20% berasal dari test set berbeda sehingga peningkatan metrik
-tidak membuktikan keunggulan kausal ukuran sampel. Skor ALS mentah dapat melebihi rating 5,0.
+**Batas interpretasi:** hasil baseline dan tuning menggunakan sampel/pemisahan berbeda sehingga tidak boleh diklaim perbandingan peningkatan langsung. Benchmark adalah **operasi agregasi**, bukan durasi training model ALS; hanya satu pengukuran yang dilaporkan. Precision@10 bernilai nol merupakan keterbatasan, bukan hasil ranking yang baik.
 
 Lihat `results/` dan bukti grafik dalam `results/eda/`.
 

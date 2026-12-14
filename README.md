@@ -26,9 +26,9 @@ terpisah beserta keterbatasan prosedur kandidatnya.
 | Nama | NIM | Peran / kontribusi yang perlu dibuktikan | Akun Git |
 |---|---|---|---|
 | Muharyan Syaifullah | 123140045 | Eksperimen ALS / integrasi tampilan *(verifikasi lewat riwayat commit)* | [MuharyanSyaifullah](https://github.com/MuharyanSyaifullah) |
-| [Anggota 2: lengkapi] | [NIM] | [Bagian yang benar-benar dikerjakan] | [username] |
-| [Anggota 3: lengkapi] | [NIM] | [Bagian yang benar-benar dikerjakan] | [username] |
-| [Anggota 4: lengkapi] | [NIM] | [Bagian yang benar-benar dikerjakan] | [username] |
+| Mulya Delani | 123140019 | [Bagian yang benar-benar dikerjakan] | [username] |
+| Eka Putri Azhari Ritonga | 123140028 | [Bagian yang benar-benar dikerjakan] | [username] |
+| Gian Ivander | 123140040 | [Bagian yang benar-benar dikerjakan] | [username] |
 
 **Wajib diisi sebelum pengumpulan.** Setiap anggota harus commit dengan akunnya sendiri,
 bekerja melalui *feature branch*, dan melakukan Pull Request yang diperiksa anggota lain.

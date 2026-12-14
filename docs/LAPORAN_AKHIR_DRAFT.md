@@ -16,8 +16,8 @@ sampel rating 20% menghasilkan RMSE
 pengujian 0,8674, MAE 0,6721, dan prediction coverage 99,6434%. Angka coverage
 adalah persentase pasangan uji yang memperoleh prediksi, bukan akurasi model.
 Artefak eksperimen lanjutan juga mencatat hasil tuning ALS, Precision@10,
-benchmark agregasi partisi, dan 200 rekomendasi multiuser. PostgreSQL dan API PHP
-belum dinyatakan teruji melalui koneksi database nyata.
+benchmark agregasi partisi, dan 200 rekomendasi multiuser. Integrasi PostgreSQL dan API PHP
+telah teruji melalui `database/check_db.py` dan `scripts/smoke_api.py --require-postgres`.
 
 **Kata kunci:** Big Data, MovieLens 25M, PySpark, ALS, sistem rekomendasi, PostgreSQL.
 
@@ -118,8 +118,8 @@ bukan klaim bahwa eksperimen telah direproduksi di setiap komputer anggota.
 
 Frontend v2 menyediakan mode CSV untuk kartu film, pencarian, filter genre, sorting,
 rekomendasi pengguna dan metrik/EDA. Backend PHP mempunyai mode query PostgreSQL ketika
-konfigurasi benar, serta fallback CSV. PostgreSQL belum dinyatakan teruji; klaim pemakaian
-database memerlukan `check_db.py` dan `smoke_api.py --require-postgres` yang keduanya berhasil.
+konfigurasi benar, serta fallback CSV. Koneksi PostgreSQL dan endpoint API PHP telah teruji
+melalui `check_db.py` dan `smoke_api.py --require-postgres` (`source: postgresql`).
 
 ## 5. Kesimpulan dan Saran
 
@@ -128,7 +128,8 @@ pasangan pengguna–film pada test set dengan coverage 99,6434% dan RMSE 0,8674.
 Artefak tuning mencatat RMSE testing 1,0576 pada sampel 4%; Precision@10 tercatat 0,0,
 benchmark agregasi 2/4/8 partisi tercatat 0,899/0,377/0,381 detik, dan ekspor
 multiuser berisi 200 rekomendasi. Hasil ini mengikuti prosedur dan konfigurasi masing-masing,
-sehingga tidak seluruhnya dapat dibandingkan langsung. PostgreSQL belum dinyatakan teruji.
+sehingga tidak seluruhnya dapat dibandingkan langsung. Integrasi PostgreSQL dan API PHP
+telah teruji lokal (`check_db.py` dan `smoke_api.py --require-postgres` lulus).
 
 Pengembangan yang layak: pengujian ranking dengan kandidat yang lebih representatif,
 evaluasi cold-start, perbandingan model pada split yang sama, validasi waktu/temporal,

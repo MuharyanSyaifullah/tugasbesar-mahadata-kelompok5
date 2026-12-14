@@ -13,14 +13,15 @@ import subprocess
 import sys
 import time
 from urllib.error import HTTPError, URLError
-from urllib.request import urlopen
+from urllib.request import ProxyHandler, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
+_NO_PROXY_OPENER = build_opener(ProxyHandler({}))
 
 
 def get_json(url: str, expect_status: int = 200) -> dict:
     try:
-        with urlopen(url, timeout=3) as response:
+        with _NO_PROXY_OPENER.open(url, timeout=3) as response:
             if response.status != expect_status:
                 raise AssertionError(f'{url}: HTTP {response.status}, diharapkan {expect_status}')
             return json.load(response)
@@ -30,15 +31,30 @@ def get_json(url: str, expect_status: int = 200) -> dict:
         return json.load(exc)
 
 
-def smoke(require_postgres: bool = False) -> None:
+def _find_php_command() -> list[str]:
     php = shutil.which('php')
-    if not php:
-        raise RuntimeError('PHP CLI belum terpasang/masuk PATH; pasang PHP beserta pdo_pgsql jika ingin PostgreSQL.')
+    if php:
+        return [php]
+    candidates = [
+        (
+            Path(r'C:\php-8.5.12-Win32-vs17-x64\php.exe'),
+            ['-d', r'extension_dir=C:\php-8.5.12-Win32-vs17-x64\ext', '-d', 'extension=pdo_pgsql'],
+        ),
+        (Path(r'C:\xampp\php\php.exe'), ['-d', 'extension=pdo_pgsql']),
+    ]
+    for exe, args in candidates:
+        if exe.is_file():
+            return [str(exe), *args]
+    raise RuntimeError('PHP CLI belum terpasang/masuk PATH; pasang PHP beserta pdo_pgsql jika ingin PostgreSQL.')
+
+
+def smoke(require_postgres: bool = False) -> None:
+    php_cmd = _find_php_command()
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
         port = sock.getsockname()[1]
     base = f'http://127.0.0.1:{port}/api/'
-    proc = subprocess.Popen([php, '-S', f'127.0.0.1:{port}', '-t', str(ROOT/'web')],
+    proc = subprocess.Popen([*php_cmd, '-S', f'127.0.0.1:{port}', '-t', str(ROOT/'web')],
                             cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         for _ in range(40):

@@ -19,7 +19,7 @@ Sumber: dokumen dosen *Standar Pengumpulan Kode*, halaman 1–5.
 - [ ] Pipeline Spark berhasil diuji ulang di clone baru dengan data MovieLens asli.
 - [ ] Durasi eksekusi, versi Java/Python/OS aktual dicatat pada README/laporan.
 - [ ] Dataset raw tetap tidak di-Git; lisensi/izin MovieLens diperiksa.
-- [ ] PostgreSQL nyata tersambung dan `python database/check_db.py` lulus jika di-claim.
+- [x] PostgreSQL nyata tersambung dan `python database/check_db.py` serta `python scripts/smoke_api.py --require-postgres` lulus.
 - [ ] Eksperimen kinerja paralel dan hasil CSV/analisis tersedia untuk M4.
 - [ ] Slide M3 dan laporan M4 ditambahkan ke `docs/` sesuai milestone.
 - [ ] Semua nama/NIM/akun Git asli dan kontribusi di README diisi lengkap.

@@ -15,8 +15,9 @@
 - Website bisa berjalan pada mode CSV ketika berkas tersedia di root project.
 
 **Wajib dieksekusi pada komputer anggota sebelum mengklaim selesai:**
-- Training ulang PySpark, EDA ulang, uji API PHP end-to-end, PostgreSQL nyata,
+- Training ulang PySpark, EDA ulang,
   keamanan konfigurasi, dan commit/PR/tag di GitHub.
+  *(Catatan: koneksi PostgreSQL lokal dan uji API PHP `smoke_api.py --require-postgres` sudah lulus pada lingkungan uji.)*
 - `src/precision_at_10.py` memakai 100 kandidat per pengguna dan kemudian
   menghapus item training; hasil perlu dilaporkan sebagai prosedur kandidat
   terbatas tersebut, bukan ranking seluruh katalog. Nilai 0,0 pada CSV tidak
@@ -34,7 +35,7 @@
 - Artefak CSV eksperimen lanjutan tersedia untuk tuning, Precision@10, benchmark,
   dan rekomendasi multiuser; angka-angkanya dicantumkan di bagian verifikasi di atas.
 - Tuning menggunakan validation set, bukan memilih dari RMSE test.
-- Keberadaan hasil multiuser, tuning, benchmark, dan Precision@10 **bukan** bukti
-  PostgreSQL sudah diuji. PostgreSQL tetap belum dinyatakan terverifikasi; perlu
-  berhasil menjalankan pemeriksaan database dan smoke API yang mewajibkan sumber PostgreSQL.
+- Integrasi PostgreSQL dan API PHP **sudah terverifikasi** pada lingkungan uji lokal:
+  `python database/check_db.py` (20 pengguna, 73 film, 200 rekomendasi, 1 metrik) dan
+  `python scripts/smoke_api.py --require-postgres` (`recommendations.php` & `metrics.php` bersumber `postgresql`) lulus.
 - Artefak hasil ini **bukan** bukti eksperimen telah direproduksi ulang di komputer lain.

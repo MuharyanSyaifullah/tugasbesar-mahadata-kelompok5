@@ -5,7 +5,8 @@
 
 > **Status hasil:** baseline, tuning ALS, Precision@10, benchmark partisi, dan ekspor rekomendasi
 > multiuser memiliki artefak CSV di `results/`. Hasil yang tercatat dirangkum di bawah.
-> **PostgreSQL belum dinyatakan teruji**; keberadaan kode/API bukan bukti koneksi database berhasil.
+> **PostgreSQL & API PHP sudah teruji** melalui `database/check_db.py` dan `scripts/smoke_api.py --require-postgres`
+> (20 pengguna, 73 film, 200 rekomendasi, 1 baris metrik; `api/eda.php` tetap membaca CSV).
 
 ## 1. Ringkasan
 
@@ -285,5 +286,6 @@ menggunakan *model ALS 20% yang sama* dengan metrik baseline dari proses ulang t
 
 **Kejujuran status:** hasil eksperimen yang tercatat dalam `results/` diringkas pada tabel
 di atas; angka tersebut adalah hasil artefak CSV dan tidak membuktikan eksperimen dapat
-direproduksi pada komputer lain. PostgreSQL belum dinyatakan teruji. Kepatuhan Git dan
-pengujian ulang pada perangkat anggota tetap perlu dibuktikan secara terpisah.
+direproduksi pada komputer lain. Integrasi PostgreSQL & API PHP telah teruji lokal melalui
+`database/check_db.py` dan `scripts/smoke_api.py --require-postgres` (`source: postgresql`).
+Kepatuhan Git dan pengujian ulang eksperimen Spark pada perangkat anggota tetap perlu dibuktikan secara terpisah.

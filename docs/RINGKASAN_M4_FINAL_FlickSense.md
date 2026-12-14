@@ -6,7 +6,7 @@
 
 ## 1. Tujuan dan cakupan
 
-FlickSense merupakan sistem rekomendasi film personal berbasis *collaborative filtering* dengan algoritma **Alternating Least Squares (ALS)** pada **Apache Spark MLlib / PySpark**. Proyek memanfaatkan MovieLens 25M, melaksanakan eksplorasi data, pelatihan dan evaluasi model, tuning hyperparameter, evaluasi Top-K, serta benchmark agregasi Spark. Website menampilkan rekomendasi dan hasil eksperimen yang diekspor menjadi CSV. Kode pendukung PostgreSQL dan API PHP telah disertakan, tetapi integrasi database belum tervalidasi pada komputer penguji.
+FlickSense merupakan sistem rekomendasi film personal berbasis *collaborative filtering* dengan algoritma **Alternating Least Squares (ALS)** pada **Apache Spark MLlib / PySpark**. Proyek memanfaatkan MovieLens 25M, melaksanakan eksplorasi data, pelatihan dan evaluasi model, tuning hyperparameter, evaluasi Top-K, serta benchmark agregasi Spark. Website menampilkan rekomendasi dan hasil eksperimen dari PostgreSQL melalui API PHP (dengan *fallback* otomatis ke CSV bila database tidak tersedia).
 
 ## 2. Dataset dan persiapan
 
@@ -82,14 +82,14 @@ File `results/rekomendasi_multiuser.csv` berisi **200 baris**, yakni Top 10 untu
 ## 8. Implementasi database dan status pengujian
 
 - **Sudah tersedia dalam source:** `database/schema.sql`, `database/import_results.py`, `database/check_db.py`, `database/compose.yml`, dan endpoint PHP pada `web/api/`.
-- **Belum tervalidasi:** Koneksi PostgreSQL nyata, impor ke database yang berjalan, dan API PHP dengan backend PostgreSQL. Saat dicoba, Python tidak menerima password database dan PHP CLI belum tersedia di PATH.
-- **Yang telah berhasil:** `python scripts/finalisasi_m4.py` melaporkan struktur proyek valid; 13 dari 13 unit test lulus; pemeriksaan sintaks Python dan JavaScript lulus. Pengujian ini tidak sama dengan pengujian end-to-end PostgreSQL.
+- **Tervalidasi (PostgreSQL & API PHP):** `python database/import_results.py` dan `python database/check_db.py` berhasil memverifikasi database `flicksense` (20 `users`, 73 `movies`, 200 `recommendations`, 1 `model_metrics`). Uji `python scripts/smoke_api.py --require-postgres` juga lulus dengan `recommendations.php` dan `metrics.php` mengembalikan `source: postgresql` (sedangkan `eda.php` tetap memakai CSV).
+- **Yang telah berhasil lainnya:** `python scripts/finalisasi_m4.py` melaporkan struktur proyek valid; 13 dari 13 unit test lulus; pemeriksaan sintaks Python dan JavaScript lulus.
 
 ## 9. Keterbatasan dan langkah lanjutan
 
 1. Precision@10 = 0 pada protokol evaluasi saat ini dan perlu dianalisis lebih lanjut.
 2. Persistensi model ALS pada lingkungan Windows belum dipastikan berhasil; CSV hasil batch telah dihasilkan.
-3. Backend PostgreSQL/API PHP belum teruji end-to-end; website yang sudah terbukti berjalan menggunakan CSV.
+3. `api/eda.php` tetap membaca CSV hasil EDA, sedangkan rekomendasi dan metrik model sudah membaca PostgreSQL saat dijalankan lewat `scripts/run_web_php.cmd`.
 4. Eksperimen subset 4% dan 20% memakai set pengujian berbeda; perbandingan tidak boleh diklaim sebagai uji kausal yang terkontrol.
 5. Benchmark hanya mencakup satu pengukuran waktu agregasi per jumlah partisi.
 
@@ -116,4 +116,4 @@ Pemeriksaan cepat membuktikan konsistensi struktur, output dan unit test yang te
 
 ## 11. Kesimpulan M4
 
-FlickSense telah menghasilkan pipeline rekomendasi film dengan ALS, evaluasi prediksi rating, hasil tuning hyperparameter, uji ranking Top-K, benchmark partisi agregasi, dan keluaran rekomendasi multiuser. Eksperimen baseline subset 20% mencapai RMSE 0,8674, MAE 0,6721, dan prediction coverage 99,6434%. Implementasi dashboard berbasis CSV telah berjalan, sementara integrasi langsung PostgreSQL/PHP tetap dinyatakan belum teruji. Dokumen ini merangkum capaian **yang tersedia dalam artefak dan hasil pengujian yang telah dilaporkan**, termasuk keterbatasannya.
+FlickSense telah menghasilkan pipeline rekomendasi film dengan ALS, evaluasi prediksi rating, hasil tuning hyperparameter, uji ranking Top-K, benchmark partisi agregasi, dan keluaran rekomendasi multiuser. Eksperimen baseline subset 20% mencapai RMSE 0,8674, MAE 0,6721, dan prediction coverage 99,6434%. Integrasi PostgreSQL dan API PHP (`recommendations.php`, `metrics.php`) telah terverifikasi end-to-end melalui `check_db.py` dan `smoke_api.py --require-postgres`, sementara website juga tetap mendukung mode CSV sebagai fallback.
